@@ -1,0 +1,110 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from testgap.analyze import Gap
+from testgap.cli import collect_gaps, main, render_json, render_markdown
+from testgap.coverage import coverage_delta, load_coverage_json, match_coverage
+from testgap.generate import generate_tests, module_for_path
+
+GAP = Gap("src/pricing/discount.py", "discount_rate", "elif", 9,
+          "subtotal >= 100", "changed branch", 4.0, False, [9, 10])
+
+
+class TestGenerate(unittest.TestCase):
+    def test_module_for_path(self):
+        self.assertEqual(module_for_path("src/pricing/discount.py"),
+                         "pricing.discount")
+        self.assertEqual(module_for_path("pkg/__init__.py"), "pkg")
+        self.assertEqual(module_for_path("app.py"), "app")
+
+    def test_generated_is_valid_and_runnable_shape(self):
+        src = generate_tests([GAP, GAP])  # duplicate gap must dedupe
+        compile(src, "gen.py", "exec")
+        self.assertEqual(src.count("def test_elif_line_9"), 1)
+        self.assertIn("subtotal >= 100", src)
+        self.assertIn("unittest.skip", src)
+
+    def test_generated_empty(self):
+        compile(generate_tests([]), "gen.py", "exec")
+
+
+class TestCoverage(unittest.TestCase):
+    def test_load_and_match(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "cov.json"
+            p.write_text(json.dumps({"files": {
+                "/repo/src/a.py": {"executed_lines": [1, 2],
+                                   "missing_lines": [3]}}}))
+            cov = load_coverage_json(p)
+            entry = match_coverage(cov, "src/a.py")
+            self.assertEqual(entry["missing"], {3})
+            self.assertIsNone(match_coverage(cov, "src/b.py"))
+
+    def test_delta(self):
+        d = coverage_delta({"a.py": {1, 2}}, {"a.py": {1, 2, 3}, "b.py": {1}})
+        self.assertEqual(d["a.py"]["newly_covered"], [3])
+        self.assertEqual(d["b.py"]["delta"], 1)
+
+
+class TestCli(unittest.TestCase):
+    def _repo(self, td):
+        root = Path(td)
+        (root / "shop.py").write_text(
+            "def price(n):\n    if n >= 100:\n        return n * 0.9\n"
+            "    return n\n")
+        (root / "tests").mkdir()
+        (root / "tests" / "test_shop.py").write_text(
+            "def test_x():\n    assert True\n")
+        patch = root / "pr.patch"
+        patch.write_text(
+            "diff --git a/shop.py b/shop.py\n--- a/shop.py\n+++ b/shop.py\n"
+            "@@ -1,2 +1,4 @@\n def price(n):\n+    if n >= 100:\n"
+            "+        return n * 0.9\n     return n\n")
+        return root, patch
+
+    def test_collect_and_render(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, patch = self._repo(td)
+            gaps, warnings = collect_gaps(
+                patch.read_text(), root, [root / "tests"], None)
+            self.assertEqual(warnings, [])
+            self.assertEqual(len(gaps), 1)
+            self.assertIn("price", render_markdown(gaps, warnings))
+            self.assertEqual(len(json.loads(render_json(gaps, warnings))["gaps"]), 1)
+
+    def test_main_generate_and_fail_gate(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, patch = self._repo(td)
+            gen = root / "test_gen.py"
+            rc = main(["analyze", "--diff", str(patch), "--repo", str(root),
+                       "--generate", str(gen), "--fail-on-gap",
+                       "--out", str(root / "report.md")])
+            self.assertEqual(rc, 1)  # untested changed branch trips the gate
+            compile(gen.read_text(), "test_gen.py", "exec")
+            self.assertIn("TestGap report", (root / "report.md").read_text())
+
+    def test_missing_source_warns_not_crashes(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            gaps, warnings = collect_gaps(
+                "diff --git a/ghost.py b/ghost.py\n--- a/ghost.py\n"
+                "+++ b/ghost.py\n@@ -1 +1,2 @@\n x = 1\n+y = 2\n",
+                root, [root / "tests"], None)
+            self.assertEqual(gaps, [])
+            self.assertTrue(any("ghost.py" in w for w in warnings))
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class TestRegressions(unittest.TestCase):
+    def test_quoted_condition_compiles(self):
+        g = Gap("app.py", "check", "if", 2, "mode == 'fast'", "r", 4.0, False, [2])
+        compile(generate_tests([g]), "gen.py", "exec")
+
+    def test_hyphenated_module_compiles(self):
+        g = Gap("my-pkg/mod.py", "f", "if", 2, "x", "r", 4.0, False, [2])
+        compile(generate_tests([g]), "gen.py", "exec")

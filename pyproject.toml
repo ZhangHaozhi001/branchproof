@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "testgap"
+version = "0.2.0"
+description = "PR missing-test detector: diff -> uncovered branches -> runnable tests -> measured coverage delta"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+testgap = "testgap.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.coverage
+htmlcov/
+dist/
+*.egg-info/
+
+# demo-generated output
+examples/pricing/tests/test_testgap_generated.py
