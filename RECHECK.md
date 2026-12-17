@@ -122,3 +122,31 @@ human voice required). See SUBMISSION-CHECKLIST.md.
   42 tests OK, demo 7 gaps/+7. Open critical: Nexus approval/SMS +
   meaningful Nexus use not done (built offline), eligible locations
   and China payout unpublished, no public repo/git. Not submitted.
+
+- R69 离线推进 (2026-12-18 02:14 CST): 42 tests OK (PYTHONPATH=src;
+  bare discover 30 tests/2 errors is import-path, README/DEMO commands
+  already carry PYTHONPATH). Demo rerun: 7 gaps, delta +7, fill loop
+  reject-then-accept. Secrets grep clean. Public-repo prep done
+  offline: demo-generated file removed + gitignored, local git init,
+  commit 9eb9147, 27 files, clean tree — push is one step when
+  approved. Docs consistent (deadline 2026-12-21 12:59 CST everywhere,
+  overview 147 chars). Remaining gaps all external: SMS verification,
+  registration approval, Nexus real use + 2 screenshots, live --fill
+  evidence, public repo push, human-voice demo video. Not submitted,
+  no payment.
+
+- R70 离线推进 (2026-12-18 06:18 CST): 出口死（rules curl 60s
+  HTTP 000），官方要点以本地 12-18 复核版为准（截止 2026-12-21
+  12:59 CST、Indie 开源类、两张 Nexus 截图、真人视频、ready 按钮）。
+  实测：42/42 tests OK；demo 7 gaps/+7/reject-then-accept；
+  fresh clone（本地 git clone）42 tests + demo 全绿；旧截止
+  15:59 仅剩"作废"注记；仓内无邮箱/手机号/GitHub 名残留。
+  DEMO-SCRIPT 演示命令 PYTHONPATH=src 实测可跑（README 长版亦可）。
+  新增 FORM-PACK-20261218.md：表单全字段粘贴包、两张截图打码
+  清单、提交顺序、视频标题/简介；只剩 FILL-AFTER-* 三类空位。
+  剩余全为外部步：短信码、注册批准、Nexus 真用+截图+live --fill、
+  公开仓推送、真人视频。未提交、未花钱。
+
+复检状态: 共70轮 / 本轮换角度查了 fresh clone、旧截止残留、个人信息
+残留、演示命令双版本、表单字段完备性 / 最后一轮无可改，剩余为短信码
++真人视频等外部步
