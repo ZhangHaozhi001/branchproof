@@ -238,3 +238,22 @@ overview字数口径、fresh-clone测试与demo / 改名完成离线无可改，
 复检状态: 共84轮 / 本轮换角度查坏输入诚实性、宣称对账、fresh-clone
 / R81修3处+3回归(42->45),R82-R84连续三轮零改动,剩余为出口推仓+
 短信码+Nexus真用+真人视频等外部步
+
+## R85-R86 (2026-12-18 17:29 CST 起, 推仓守护重试)
+- R85 推仓: 出口先死后活——GET 仓 404 (206s/197s 慢回包, 中间
+  Proxy CONNECT aborted 多次), POST 建仓一发 270s 超时未落地
+  (复查仍 404, 未盲目重发), 出口恢复 5s 回包后 POST 建公开仓
+  成功: https://github.com/ZhangHaozhi001/branchproof (private=false),
+  git push -u origin master 成功, 远端 head c4eea56 = 本地 head
+  (ls-remote + API branches/master 双证, 防旧版)。
+- R86 fresh-clone 公开仓验证: 从公开 URL 全新 clone, head 同
+  c4eea56; 45/45 unittest OK; demo 7 gaps, coverage delta +7
+  (13->20), fill loop reject-then-accept。FORM-PACK 的
+  FILL-AFTER-PUSH 三处回填仓 URL (grep 残留 0), CHECKLIST
+  推仓两项勾选。剩余外部步不变: Fireworks SMS 验证+注册批准、
+  Nexus 真用+live --fill+两张截图、真人视频、HackerSquad 提交。
+  截 2026-12-21 12:59 CST。未提交、未花钱。
+
+复检状态: 共86轮 / 本轮换角度查了建仓未知结果复查、远端head双证、
+公开仓fresh-clone测试与demo、表单包残留占位 / 推仓完成, 剩余为
+短信码+Nexus真用+真人视频等外部步

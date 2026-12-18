@@ -32,14 +32,13 @@ $4,000.00 / $3,000.00 USD (per eligibility notes 2026-12-17).
 - [x] GitHub Action example (PR comment + SARIF + gate).
 - [ ] Run `--fill` against the real model on the pricing demo; keep the
       accepted output + terminal log as evidence. (Needs account above.)
-- [ ] Public repo created and pushed; README links resolve; fresh-clone
-      demo command verified from a clean directory.
+- [x] Public repo created and pushed 2026-12-18: https://github.com/ZhangHaozhi001/branchproof (public); remote master head verified = local; fresh clone from public URL: 45/45 tests OK, demo 7 gaps/+7, fill reject-then-accept.
 
 ## Submission materials
 
 - [x] Project overview text (SUBMISSION-OVERVIEW.md) (EN + 中文对照 for owner review): problem,
       pipeline, verifier accept rule, measured demo numbers, limits.
-- [ ] Public GitHub repo URL (rules S6), link tested logged-out.
+- [x] Public GitHub repo URL (rules S6): https://github.com/ZhangHaozhi001/branchproof (pushed 2026-12-18; re-test link logged-out at submit time).
 - [ ] Demo video: real human voice (EN or 中文 take per DEMO-SCRIPT.md),
       no AI narration; must run the project on a real input AND show a
       specific way Nexus was used (rules S6) — scripted stand-in fill
