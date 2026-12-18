@@ -257,3 +257,43 @@ overview字数口径、fresh-clone测试与demo / 改名完成离线无可改，
 复检状态: 共86轮 / 本轮换角度查了建仓未知结果复查、远端head双证、
 公开仓fresh-clone测试与demo、表单包残留占位 / 推仓完成, 剩余为
 短信码+Nexus真用+真人视频等外部步
+
+## R87-R90 (2026-12-18 21:30 CST 起, 完美审计组A 独立复核)
+- R87 审计探针(新角度:注入/穿越/校验绕过): 前86轮未覆盖四处实锤——
+  (1) --git-base=--output=<file> 被 git 当选项解析、真写出文件;
+  (2) diff 路径 ../outside.py 读仓外源码并报 gap;
+  (3) fill 静态校验被 from os import system / importlib 导入
+  subprocess / pathlib 写文件 / getattr 四路绕过,且候选子进程
+  继承含 FIREWORKS_API_KEY 的完整环境;
+  (4) --out/--generate/--prompts-out 坏目录裸 traceback,
+  --fill-attempts 0 与 --min-score nan 静默接受。
+  已修: git-base 拒 '-' 开头并加 '--'; collect_gaps 路径 resolve
+  后须在 repo 内否则警告跳过; 禁 import os/importlib/pathlib/
+  shutil/io/builtins + getattr/system/popen/write_text 等,
+  from-import 导入名一并查; 候选环境剥 KEY/TOKEN/SECRET/PASSWORD;
+  写文件统一明示 SystemExit; attempts<1 与非有限 score 拒。
+  新增5例回归 45->50 tests,文档测试数同步50;远端 c4eea56 与
+  本地已分叉,checklist/form-pack 改如实记 local-only 待推。
+- R88 fresh-copy(零改动): 工作树干净拷贝 50/50 tests OK,demo
+  7 gaps/+7 (13->20)/fill reject-then-accept,SARIF 7 results、
+  JSON 7 gaps/0 warnings 均可解析。
+- R89 宣称/安全对账(零改动): 密钥形状与个人信息 grep 零命中,
+  overview 实数 170/180,50 测试宣称五文件一致,git diff --check
+  干净,--fail-on-gap 在 demo PR 上 rc1 闸有效。
+- R90 whole-angle final(零改动): 50/50 unittest OK,demo 数字
+  不变。硬闸: 共90轮>=30,R88-R90 连续三轮零产品改动,本地面
+  缺口清零。剩余全外部: 推仓+远端 head 回读(本轮改动未推)、
+  Fireworks 短信码+注册批准、Nexus 真用+live --fill 证据+
+  两张截图、真人视频、HackerSquad 提交。截 2026-12-21 12:59 CST。
+  未提交、未花钱。
+
+复检状态: 共90轮 / 本轮换角度查 git 选项注入、diff 路径穿越、
+fill 校验绕过与候选环境密钥、坏输出路径 / R87修4类+5回归
+(45->50),R88-R90连续三轮零改动,剩余为推仓+短信码+Nexus真用+
+真人视频等外部步
+
+## R87-R89 (2026-12-18 21:30 CST, 火力线2官方环境检查)
+- R87: 45/45 unittest亲跑OK; demo 7 gaps/+7(13->20)/fill reject-then-accept不变。零产品改动。
+- R88: 官方环境口径核对——fill.py只读FIREWORKS_API_KEY环境变量, base默认https://api.fireworks.ai/inference/v1, 默认open-weight llama-v3p3-70b; 无key明确报错不假跑。Nexus真用/Analytics/Savings截图/FILL-AFTER-NEXUS三处仍空, 须电脑浏览器SMS验证后真用, 本线无live browser未冒充。
+- R89: 推仓复核——本地HEAD f813054(R85-R86文档提交), 远端上证c4eea56; 本轮git push 240s超时+ls-remote 120s超时(出口死窗), f813054是否落地未知, 不盲报已推; 产品代码与c4eea56一致, 差异仅RECHECK/FORM-PACK/CHECKLIST文档。守护重试或出口恢复后push+ls-remote回读。
+复检状态: 共89轮 / 本轮换角度查测试demo亲跑、官方API配置诚实性、推仓未知结果 / R87-R89零产品改动, 剩余SMS+Nexus真用截图+真人视频+文档提交推送回读, 硬闸未清不许交
