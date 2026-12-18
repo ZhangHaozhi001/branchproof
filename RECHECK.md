@@ -182,3 +182,27 @@ human voice required). See SUBMISSION-CHECKLIST.md.
 复检状态: 共74轮 / 本轮换角度查了官方 rules 原文逐字段、demo delta
 口径、SARIF 占位、查库撞名与同类先行工具 / 离线无可改，剩余为撞名
 拍板+短信码+Nexus 真用+推送批准+真人视频等外部步
+
+- R75 rename candidates (user approved rename 2026-12-18): 20
+  candidates (BranchProof/GapProof/ProofGap/BranchWitness/
+  CoverWitness/DiffProof/BranchVerdict/GapHunter/PRProof/BranchSeal/
+  CovProof/TestProof/BranchCheck/GapCheck/PRGap/DiffGap/BranchGap/
+  CovGap/TestWitness/GapWitness) + GapSeal/CoverProof/TestSeal/
+  BranchReceipt/GapReceipt checked. Collisions found: BranchWitness
+  (Devpost), DiffProof (Devpost), GapProofs (roofing SaaS), TestSeal
+  (PyPI). PyPI API egress-dead (000), dedup by web search; BranchProof
+  no same-name dev tool found -> chosen (branch-level + measured proof).
+- R76 repo-wide rename TestGap->BranchProof: package src/branchproof,
+  CLI, pyproject, README/ARCHITECTURE/DEMO-SCRIPT/OVERVIEW/CHECKLIST/
+  FORM-PACK, demo, CI example yml, generated-test filename. Overview
+  recount 166->170/180 synced 3 files. Checklist collision item
+  closed with correct old-name record; RECHECK history kept verbatim.
+  Residual testgap only in collision record + RECHECK history.
+- R77 post-rename verification: 42/42 unittest OK in repo and fresh
+  clone; demo 7 gaps, +7 lines (13->20), fill loop reject/accept
+  intact; `python3 -m branchproof --help` OK. Commit df41848 local,
+  not pushed (push still needs approval).
+
+复检状态: 共77轮 / 本轮换角度查了20+候选名查重、全仓残留旧名、
+overview字数口径、fresh-clone测试与demo / 改名完成离线无可改，
+剩余短信码+Nexus真用+推送批准+真人视频等外部步
