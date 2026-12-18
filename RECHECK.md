@@ -150,3 +150,35 @@ human voice required). See SUBMISSION-CHECKLIST.md.
 复检状态: 共70轮 / 本轮换角度查了 fresh clone、旧截止残留、个人信息
 残留、演示命令双版本、表单字段完备性 / 最后一轮无可改，剩余为短信码
 +真人视频等外部步
+
+- R71 离线推进 (2026-12-18 09:11 CST): official rules + what-to-submit
+  re-fetched live. Deadline confirmed 2026-12-21 04:59 UTC = 12:59 CST.
+  Gaps fixed: overview must name user/problem/approach (rewritten,
+  166/180 chars, synced FORM-PACK + OVERVIEW); video must include
+  "My favorite feature about Fireworks Nexus is..." (added EN/中文
+  FILL-AFTER-NEXUS segment + checklist); solo "I'm ready" unlocks AFTER
+  Nexus proof upload (order fixed); public *GitHub* repo wording;
+  model label "Open only"; coding agent actually connected to Nexus
+  must be named; prior-work/build-period statement added to overview
+  EN+中文; FORM-PACK stale commit pin removed.
+- R72 demo delta honesty: printed before 13 -> after 16 with delta 7
+  (after excluded existing suite; import lines execute once). Fixed:
+  cumulative union, prints "+7 newly covered lines [...] (13 -> 20)".
+  SARIF placeholder informationUri https://github.com/ removed
+  (asserted in existing test); --format markdown alias added
+  (was rc2 invalid choice). Test count unchanged 42.
+- R73 查库查重: own duplicate none (memory: single TestGap entry,
+  board #416 placeholder, not submitted). COLLISION FOUND: HackerSquad
+  same event already has submitted "TestGap" (solo Startup, TS/Vitest,
+  mutation-verified, gomyway/testgap, submitted 2026-12-17, live demo +
+  real-model runs). Added NAME COLLISION DECISION to checklist; rename
+  not done unilaterally. diff-cover checked as prior art (changed-line
+  % only); README differentiation section added. pip install from
+  clone verified; CLI md/json/sarif/pr-comment + prompts (7) + gate
+  rc1 verified in clone.
+- R74 whole-angle final: see commit + fresh-clone run below in report;
+  secrets/personal-info grep clean; counts 42/7/+7/166 consistent.
+
+复检状态: 共74轮 / 本轮换角度查了官方 rules 原文逐字段、demo delta
+口径、SARIF 占位、查库撞名与同类先行工具 / 离线无可改，剩余为撞名
+拍板+短信码+Nexus 真用+推送批准+真人视频等外部步

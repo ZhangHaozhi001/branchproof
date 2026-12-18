@@ -50,6 +50,12 @@ the coverage delta on this PR is plus seven newly covered lines."
 Output as Markdown, a PR comment, JSON, or SARIF for code scanning,
 with a CI gate that fails on high-score gaps."
 
+[1:32, Nexus segment — FILL-AFTER-NEXUS, required by submission guide]
+"My favorite feature about Fireworks Nexus is FILL-AFTER-NEXUS (name the
+feature actually used, with the on-screen Nexus session as evidence)."
+Also narrate here how Nexus was used with the coding agent on this
+project; never script this before real Nexus use exists.
+
 [1:40, close]
 "TestGap: find the tests your PR forgot, then prove the coverage moved.
 Built for the Fireworks Ultra-fast Buildathon, Indie track, open-weight
@@ -80,6 +86,10 @@ models via Nexus. Thanks for watching."
 [1:25] "四十二个单元测试、零依赖、只用 Python 标准库。输出支持
 Markdown、PR 评论、JSON 和 SARIF，还能做 CI 门禁。"
 
+[1:32, Nexus 段 — 真用后填，提交指南必填] "我最喜欢 Fireworks Nexus
+的功能是 FILL-AFTER-NEXUS（说真用过的功能，画面切 Nexus 会话为证）。"
+同时讲清 Nexus 与编码 agent 在本项目里怎么配合；真用之前不许预写。
+
 [1:40] "TestGap：找出 PR 忘了写的测试，再证明覆盖率真的动了。谢谢观看。"
 
 ## Recording checklist
@@ -91,4 +101,5 @@ Markdown、PR 评论、JSON 和 SARIF，还能做 CI 门禁。"
       cut to the Nexus session/dashboard (redacted, no keys ever) and
       narrate what Nexus did on this project. Do not record until real
       Nexus use exists; the scripted stand-in must be disclosed.
+- [ ] Includes "My favorite feature about Fireworks Nexus is..." segment (submission guide) from real use.
 - [ ] Export MP4, check audio levels, keep under platform size limit.

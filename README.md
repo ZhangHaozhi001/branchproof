@@ -50,7 +50,7 @@ FIREWORKS_API_KEY=... PYTHONPATH=src python3 -m testgap analyze \
 ## Demo (30 seconds)
 
 ```bash
-PYTHONPATH=src:examples/pricing/src:examples/pricing/tests python3 examples/demo.py
+PYTHONPATH=src python3 examples/demo.py
 ```
 
 The demo PR adds tiered discounts; the existing suite only covers a small
@@ -87,6 +87,16 @@ coverage. Swap in `FireworksClient` for the live open-weight model.
    lines. Rejection reasons feed the next attempt (`fill.py`).
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for design decisions and limits.
+
+## How it differs from diff-coverage tools
+
+Tools like diff-cover report what percentage of changed *lines* a
+coverage report executed. TestGap works at branch level and goes two
+steps further: it names the exact condition each missing test must
+arrange (usable with no coverage setup at all, sharpened by coverage
+data when present), generates the test skeleton, and verifies
+model-filled tests by measured branch-body execution instead of
+trusting a green run.
 
 ## Roadmap
 

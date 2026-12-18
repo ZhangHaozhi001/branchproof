@@ -204,6 +204,9 @@ class TestRenderers(unittest.TestCase):
     def test_sarif_shape(self):
         data = json.loads(render_sarif([GAP], ["w"]))
         self.assertEqual(data["version"], "2.1.0")
+        self.assertNotIn(
+            "informationUri",
+            data["runs"][0]["tool"]["driver"])
         result = data["runs"][0]["results"][0]
         self.assertEqual(result["level"], "warning")
         self.assertEqual(

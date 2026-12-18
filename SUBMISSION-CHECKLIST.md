@@ -39,7 +39,7 @@ $4,000.00 / $3,000.00 USD (per eligibility notes 2026-12-17).
 
 - [x] Project overview text (SUBMISSION-OVERVIEW.md) (EN + 中文对照 for owner review): problem,
       pipeline, verifier accept rule, measured demo numbers, limits.
-- [ ] Public repo URL.
+- [ ] Public GitHub repo URL (rules S6), link tested logged-out.
 - [ ] Demo video: real human voice (EN or 中文 take per DEMO-SCRIPT.md),
       no AI narration; must run the project on a real input AND show a
       specific way Nexus was used (rules S6) — scripted stand-in fill
@@ -48,14 +48,27 @@ $4,000.00 / $3,000.00 USD (per eligibility notes 2026-12-17).
       (usage chart, total tokens, model names) AND Savings (estimated
       savings + spend), build dates visible; plus a short note on how
       Nexus activity contributed. Crop/blur email and any key material.
-- [ ] Click "I'm ready to submit" on the dashboard before submitting
-      the shared entry (rules S6); project overview field is <=180
-      characters (see SUBMISSION-OVERVIEW.md); list coding agent +
-      Nexus model option + disclose material AI assistance (rules S4/S6).
+- [ ] Upload Nexus proof, THEN click "I'm ready to submit" (solo
+      readiness unlocks after proof, rules S6), then submit; project
+      overview <=180 characters naming user/problem/approach (166,
+      see SUBMISSION-OVERVIEW.md); list every builder, track, coding
+      agent actually connected to Nexus + model option ("Open only"),
+      disclose material AI assistance and prior work (rules S4/S6);
+      video includes "My favorite feature about Fireworks Nexus
+      is..." segment; keep a timestamped copy of the entry (S5).
 - [ ] Track/model-class fields: Indie / open-weight, solo, residence
       answered truthfully (China).
 - [ ] Final read-back of every form field before submit; screenshot the
       confirmation page; record submission ID/time here.
+
+- [ ] NAME COLLISION DECISION (found 2026-12-18): HackerSquad already
+      lists a submitted "TestGap" in this event (solo, Startup track,
+      TypeScript/Vitest + mutation verification, github gomyway/testgap,
+      submitted 2026-12-17). Verify whether gomyway is a teammate
+      double-submit; either way decide before pushing whether to rename
+      this Indie/Python entry to avoid same-event judge confusion.
+      Differentiation if kept: Python branch-level gaps + branch-body
+      coverage proof vs their TS function-level + mutation proof.
 
 ## Honesty guardrails
 

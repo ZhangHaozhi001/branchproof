@@ -2,7 +2,7 @@
 
 ## Form fields (rules S6, rechecked 2026-12-18)
 
-- Project overview (<=180 characters, 147): "TestGap finds changed PR branches no test exercises, generates honest test skeletons, verifies model-filled tests by measured branch-body coverage."
+- Project overview (<=180 characters, 166; names user, problem, approach per rules S6): "For PR reviewers: TestGap finds changed branches no test exercises, generates honest test skeletons, and verifies model-filled tests by measured branch-body coverage."
 - Track: Indie. Model option: open-weight only. Builder: solo, residence China (truthful).
 - Coding agent + AI disclosure: built with a disclosed AI coding assistant; Nexus use must be shown with Analytics + Savings screenshots and a contribution note — fill only from real Nexus activity, never fabricated.
 - Deadline: 2026-12-21 04:59 UTC = 12:59 CST (updated; old 15:59 CST void).
@@ -39,7 +39,7 @@ GitHub Action example. 42 unit tests. Limits, stated plainly: Python
 targets only, name-based test-reference detection, and the verifier is a
 CI-grade checker, not a hostile-code sandbox.
 
-Track: Indie. Model class: open-weight. Solo builder.
+Built new during the buildathon period; no prior codebase and no third-party code (Python standard library only). Track: Indie. Model class: open-weight. Solo builder.
 
 ## 中文对照（供本人核对，不提交）
 
@@ -64,4 +64,4 @@ Track: Indie. Model class: open-weight. Solo builder.
 门禁与 GitHub Action 示例，42 个单元测试。边界明说：只支持 Python、
 测试引用为名字匹配、验收器是 CI 级检查而非恶意代码沙箱。
 
-赛道 Indie，模型类开源，单人。
+构建期内新建，无既有代码库、无第三方代码（只用 Python 标准库）。赛道 Indie，模型类开源，单人。

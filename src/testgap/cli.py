@@ -131,7 +131,6 @@ def render_sarif(gaps: list[Gap], warnings: list[str]) -> str:
             "tool": {"driver": {
                 "name": "TestGap",
                 "version": __version__,
-                "informationUri": "https://github.com/",
                 "rules": [{
                     "id": "testgap/untested-changed-branch",
                     "name": "UntestedChangedBranch",
@@ -150,7 +149,7 @@ def render_sarif(gaps: list[Gap], warnings: list[str]) -> str:
     return json.dumps(sarif, indent=2)
 
 
-_RENDERERS = {"md": render_markdown, "json": render_json,
+_RENDERERS = {"md": render_markdown, "markdown": render_markdown, "json": render_json,
               "pr-comment": render_pr_comment, "sarif": render_sarif}
 
 

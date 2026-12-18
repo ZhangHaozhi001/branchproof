@@ -46,8 +46,20 @@ def filled_in():
     assert final_price(-1) == 0.0
 
 
-after = measure_line_coverage([target], filled_in)
-print("coverage delta:", coverage_delta(before, after))
+def after_suite():
+    run_suite(["test_discount"])
+    filled_in()
+
+
+after = measure_line_coverage([target], after_suite)
+# Cumulative: existing suite lines union filled-in lines (module import
+# lines only execute once per process, so union the measured sets).
+cumulative = {k: before.get(k, set()) | after.get(k, set())
+              for k in set(before) | set(after)}
+for path, d in coverage_delta(before, cumulative).items():
+    print(f"coverage delta: +{d['delta']} newly covered lines "
+          f"{d['newly_covered']} in {Path(path).name} "
+          f"({d['before']} -> {d['after']} lines executed)")
 
 # --- LLM fill-in loop, offline -------------------------------------------
 # In the real run the client is an open-weight model via Fireworks Nexus
