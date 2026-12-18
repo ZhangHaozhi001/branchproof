@@ -206,3 +206,8 @@ human voice required). See SUBMISSION-CHECKLIST.md.
 复检状态: 共77轮 / 本轮换角度查了20+候选名查重、全仓残留旧名、
 overview字数口径、fresh-clone测试与demo / 改名完成离线无可改，
 剩余短信码+Nexus真用+推送批准+真人视频等外部步
+
+## R78-R80 (2026-12-18 16:53-17:05 CST, push line)
+- R78: 42/42 unittest re-run green (3.1s); secret scan clean (only test fixture placeholder); remote origin set to github.com/ZhangHaozhi001/branchproof.
+- R79: repo-create POST + GET + ls-remote + push all hit egress dead window (270s empty / 000 / timeouts); create outcome UNKNOWN, not claimed pushed. Form pack/checklist/demo script re-read: fields complete except FILL-AFTER-PUSH/VIDEO/NEXUS.
+- R80: retry cron fireworks-branchproof-push-retry every 30m (check-exists -> create if absent -> push -> remote head check -> fresh clone demo) self-deletes on success. Remaining blockers: Fireworks SMS + Nexus real use + 2 screenshots + human-voice video (browser/human line, computer browser only).
