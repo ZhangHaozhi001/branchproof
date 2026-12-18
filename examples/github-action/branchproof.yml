@@ -1,7 +1,7 @@
-# TestGap on every PR: ranked missing-test report as a PR comment,
+# BranchProof on every PR: ranked missing-test report as a PR comment,
 # SARIF into code scanning, and a CI gate on proven/likely gaps.
-# Copy to .github/workflows/testgap.yml in the target repo.
-name: TestGap
+# Copy to .github/workflows/branchproof.yml in the target repo.
+name: BranchProof
 on: pull_request
 
 permissions:
@@ -10,7 +10,7 @@ permissions:
   security-events: write
 
 jobs:
-  testgap:
+  branchproof:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,27 +19,27 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      # Zero-dependency: no pip install of TestGap itself is required if
-      # vendored; from PyPI/a checkout use `pip install testgap` instead.
+      # Zero-dependency: no pip install of BranchProof itself is required if
+      # vendored; from PyPI/a checkout use `pip install branchproof` instead.
       - name: Analyze PR diff
         run: |
-          PYTHONPATH=src python3 -m testgap analyze \
+          PYTHONPATH=src python3 -m branchproof analyze \
             --git-base "origin/${{ github.base_ref }}" --repo . \
-            --format pr-comment --out testgap-comment.md
-          PYTHONPATH=src python3 -m testgap analyze \
+            --format pr-comment --out branchproof-comment.md
+          PYTHONPATH=src python3 -m branchproof analyze \
             --git-base "origin/${{ github.base_ref }}" --repo . \
-            --format sarif --out testgap.sarif
+            --format sarif --out branchproof.sarif
       - name: Post PR comment
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh pr comment "${{ github.event.number }}" \
-               --body-file testgap-comment.md
+               --body-file branchproof-comment.md
       - name: Upload SARIF
         uses: github/codeql-action/upload-sarif@v3
         with:
-          sarif_file: testgap.sarif
+          sarif_file: branchproof.sarif
       - name: Gate on score >= 4 gaps
         run: |
-          PYTHONPATH=src python3 -m testgap analyze \
+          PYTHONPATH=src python3 -m branchproof analyze \
             --git-base "origin/${{ github.base_ref }}" --repo . \
             --fail-on-gap --fail-on-score 4

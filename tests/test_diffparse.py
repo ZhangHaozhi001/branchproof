@@ -1,6 +1,6 @@
 import unittest
 
-from testgap.diffparse import parse_unified_diff
+from branchproof.diffparse import parse_unified_diff
 
 PATCH = """diff --git a/src/app.py b/src/app.py
 --- a/src/app.py

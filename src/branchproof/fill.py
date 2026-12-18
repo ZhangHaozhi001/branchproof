@@ -223,7 +223,7 @@ _RUNNER = '''
 import json, sys, unittest
 from pathlib import Path
 sys.path.insert(0, {src!r})
-from testgap.coverage import measure_line_coverage
+from branchproof.coverage import measure_line_coverage
 target = {target!r}
 test_file = Path({test_file!r})
 sys.path.insert(0, str(test_file.parent))
@@ -258,7 +258,7 @@ def verify_candidate(code: str, target_path: str | Path,
         return False, reasons, []
     src_dir = str(Path(__file__).resolve().parent.parent)
     with tempfile.TemporaryDirectory() as tmp:
-        test_file = Path(tmp) / "test_testgap_candidate.py"
+        test_file = Path(tmp) / "test_branchproof_candidate.py"
         test_file.write_text(code, encoding="utf-8")
         runner = _RUNNER.format(src=src_dir, target=str(target_path),
                                  test_file=str(test_file))
@@ -327,8 +327,8 @@ class FireworksClient:
     """OpenAI-compatible chat client for Fireworks inference / Nexus.
 
     Constructed only when FIREWORKS_API_KEY is set. Model defaults to an
-    open-weight model and can be overridden with TESTGAP_MODEL; endpoint
-    with TESTGAP_API_BASE (e.g. a Nexus gateway). No key is ever read from
+    open-weight model and can be overridden with BRANCHPROOF_MODEL; endpoint
+    with BRANCHPROOF_API_BASE (e.g. a Nexus gateway). No key is ever read from
     anywhere but the environment, and none is logged.
     """
 
@@ -342,10 +342,10 @@ class FireworksClient:
                 "Fireworks/Nexus account first (offline prompt export "
                 "works without it: --prompts-out)")
         self.model = model or os.environ.get(
-            "TESTGAP_MODEL",
+            "BRANCHPROOF_MODEL",
             "accounts/fireworks/models/llama-v3p3-70b-instruct")
         self.api_base = (api_base or os.environ.get(
-            "TESTGAP_API_BASE", "https://api.fireworks.ai/inference/v1")
+            "BRANCHPROOF_API_BASE", "https://api.fireworks.ai/inference/v1")
         ).rstrip("/")
         self.timeout = timeout
 

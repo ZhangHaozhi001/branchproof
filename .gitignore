@@ -6,4 +6,4 @@ dist/
 *.egg-info/
 
 # demo-generated output
-examples/pricing/tests/test_testgap_generated.py
+examples/pricing/tests/test_branchproof_generated.py

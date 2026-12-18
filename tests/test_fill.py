@@ -7,9 +7,9 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from testgap.analyze import Gap  # noqa: E402
-from testgap.cli import render_pr_comment, render_sarif  # noqa: E402
-from testgap.fill import (  # noqa: E402
+from branchproof.analyze import Gap  # noqa: E402
+from branchproof.cli import render_pr_comment, render_sarif  # noqa: E402
+from branchproof.fill import (  # noqa: E402
     FireworksClient, branch_body_lines, build_prompt,
     extract_function_source, fill_gap,
     parse_candidate, validate_candidate, verify_candidate,
@@ -183,7 +183,7 @@ class TestFireworksClient(unittest.TestCase):
 
         client = FireworksClient(api_key="test-key", model="m",
                                  api_base="https://example.invalid/v1")
-        with mock.patch("testgap.fill.urllib.request.urlopen", fake_urlopen):
+        with mock.patch("branchproof.fill.urllib.request.urlopen", fake_urlopen):
             self.assertIn("x=1", client("prompt"))
         self.assertTrue(captured["url"].endswith("/chat/completions"))
         self.assertEqual(captured["body"]["model"], "m")

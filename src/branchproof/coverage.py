@@ -38,7 +38,7 @@ def measure_line_coverage(
     """Run `run()` under sys.settrace; return executed lines per target file.
 
     This is the no-coverage.py fallback: enough to prove a generated test
-    actually moves coverage on the changed lines, which is TestGap's claim.
+    actually moves coverage on the changed lines, which is BranchProof's claim.
     """
     targets = {str(Path(p).resolve()): str(p) for p in target_files}
     executed: dict[str, set[int]] = {str(p): set() for p in target_files}

@@ -3,10 +3,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from testgap.analyze import Gap
-from testgap.cli import collect_gaps, main, render_json, render_markdown
-from testgap.coverage import coverage_delta, load_coverage_json, match_coverage
-from testgap.generate import generate_tests, module_for_path
+from branchproof.analyze import Gap
+from branchproof.cli import collect_gaps, main, render_json, render_markdown
+from branchproof.coverage import coverage_delta, load_coverage_json, match_coverage
+from branchproof.generate import generate_tests, module_for_path
 
 GAP = Gap("src/pricing/discount.py", "discount_rate", "elif", 9,
           "subtotal >= 100", "changed branch", 4.0, False, [9, 10])
@@ -83,7 +83,7 @@ class TestCli(unittest.TestCase):
                        "--out", str(root / "report.md")])
             self.assertEqual(rc, 1)  # untested changed branch trips the gate
             compile(gen.read_text(), "test_gen.py", "exec")
-            self.assertIn("TestGap report", (root / "report.md").read_text())
+            self.assertIn("BranchProof report", (root / "report.md").read_text())
 
     def test_missing_source_warns_not_crashes(self):
         with tempfile.TemporaryDirectory() as td:

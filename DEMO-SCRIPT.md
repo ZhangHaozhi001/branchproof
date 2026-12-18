@@ -1,4 +1,4 @@
-# TestGap demo video script (human voice, no AI narration)
+# BranchProof demo video script (human voice, no AI narration)
 
 Rules reminder: presenter must be a real human voice; native language is
 allowed. Record screen + voice together, or voice over the screen capture.
@@ -19,14 +19,14 @@ PYTHONPATH=src python3 -m unittest discover -s tests
 [0:00, face or title card]
 "Coverage tools tell you a repo is at seventy-one percent. They don't
 answer the reviewer's real question: did this pull request test the
-branches it just added? TestGap does."
+branches it just added? BranchProof does."
 
 [0:12, screen: examples/pricing/pr.patch, scroll the diff]
 "Here's a small PR: tiered discounts, a member bonus, a guard for negative
 input. The existing test suite only covers a small order."
 
 [0:22, run demo, gap table appears]
-"TestGap reads the diff, walks the AST of the changed files, and ranks
+"BranchProof reads the diff, walks the AST of the changed files, and ranks
 seven gaps: every discount tier, the negative-input guard, the member
 bonus, the exception path. Each row names the exact condition a missing
 test must arrange. Score four means no test even references the function;
@@ -57,19 +57,19 @@ Also narrate here how Nexus was used with the coding agent on this
 project; never script this before real Nexus use exists.
 
 [1:40, close]
-"TestGap: find the tests your PR forgot, then prove the coverage moved.
+"BranchProof: find the tests your PR forgot, then prove the coverage moved.
 Built for the Fireworks Ultra-fast Buildathon, Indie track, open-weight
 models via Nexus. Thanks for watching."
 
 ## 中文版 (~110 秒)
 
 [0:00] "覆盖率工具只会告诉你整个仓库是百分之七十一。它回答不了评审
-真正问的问题：这个 PR 新加的分支，到底测了没有？TestGap 回答这个问题。"
+真正问的问题：这个 PR 新加的分支，到底测了没有？BranchProof 回答这个问题。"
 
 [0:12, 画面: pr.patch] "这是一个小 PR：阶梯折扣、会员加成、负数输入
 防护。现有测试只覆盖了一个小额订单。"
 
-[0:22, 跑 demo] "TestGap 读 diff、遍历改动文件的语法树，排出七个缺口：
+[0:22, 跑 demo] "BranchProof 读 diff、遍历改动文件的语法树，排出七个缺口：
 每个折扣档、负数防护、会员加成、异常路径。每一行都写清缺失测试必须
 构造的确切条件。四分表示没有任何测试引用过这个函数；接上覆盖率数据，
 被证实未测的分支是五分。"
@@ -90,7 +90,7 @@ Markdown、PR 评论、JSON 和 SARIF，还能做 CI 门禁。"
 的功能是 FILL-AFTER-NEXUS（说真用过的功能，画面切 Nexus 会话为证）。"
 同时讲清 Nexus 与编码 agent 在本项目里怎么配合；真用之前不许预写。
 
-[1:40] "TestGap：找出 PR 忘了写的测试，再证明覆盖率真的动了。谢谢观看。"
+[1:40] "BranchProof：找出 PR 忘了写的测试，再证明覆盖率真的动了。谢谢观看。"
 
 ## Recording checklist
 

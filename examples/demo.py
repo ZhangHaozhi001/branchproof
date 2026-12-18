@@ -11,16 +11,16 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "examples" / "pricing" / "src"))
 sys.path.insert(0, str(ROOT / "examples" / "pricing" / "tests"))
 
-from testgap.cli import collect_gaps, render_markdown  # noqa: E402
-from testgap.coverage import coverage_delta, measure_line_coverage  # noqa: E402
-from testgap.generate import generate_tests  # noqa: E402
+from branchproof.cli import collect_gaps, render_markdown  # noqa: E402
+from branchproof.coverage import coverage_delta, measure_line_coverage  # noqa: E402
+from branchproof.generate import generate_tests  # noqa: E402
 
 pricing = ROOT / "examples" / "pricing"
 diff_text = (pricing / "pr.patch").read_text(encoding="utf-8")
 gaps, warnings = collect_gaps(diff_text, pricing, [pricing / "tests"], None)
 print(render_markdown(gaps, warnings))
 
-out = pricing / "tests" / "test_testgap_generated.py"
+out = pricing / "tests" / "test_branchproof_generated.py"
 out.write_text(generate_tests(gaps), encoding="utf-8")
 print(f"generated: {out.relative_to(ROOT)}")
 
@@ -63,11 +63,11 @@ for path, d in coverage_delta(before, cumulative).items():
 
 # --- LLM fill-in loop, offline -------------------------------------------
 # In the real run the client is an open-weight model via Fireworks Nexus
-# (testgap.fill.FireworksClient). Here a scripted stand-in returns a
+# (branchproof.fill.FireworksClient). Here a scripted stand-in returns a
 # vacuous test first (small order: passes, covers nothing new) and a real
 # one second, so you can watch the verifier reject attempt 1 with feedback
 # and accept attempt 2 only after measuring branch-body coverage.
-from testgap.fill import fill_gap  # noqa: E402
+from branchproof.fill import fill_gap  # noqa: E402
 
 source = target.read_text(encoding="utf-8")
 top_gap = next(g for g in gaps if g.condition == "subtotal >= 500")

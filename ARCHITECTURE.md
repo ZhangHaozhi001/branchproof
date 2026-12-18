@@ -1,4 +1,4 @@
-# TestGap architecture
+# BranchProof architecture
 
 ## Pipeline
 

@@ -1,8 +1,8 @@
-# TestGap
+# BranchProof
 
 **Find the tests your PR forgot — then prove the coverage moved.**
 
-TestGap reads a pull-request diff, finds the changed branches that no test
+BranchProof reads a pull-request diff, finds the changed branches that no test
 exercises, generates a runnable test skeleton for each one, and measures the
 line-coverage delta when those tests are filled in. Zero dependencies,
 Python 3.10+, works offline.
@@ -11,40 +11,40 @@ Python 3.10+, works offline.
 
 Coverage tools tell you a whole repo is at 71%. They do not answer the only
 question a reviewer actually asks: *did this PR test the branches it just
-added?* TestGap answers that question per branch, ranked by risk, with the
+added?* BranchProof answers that question per branch, ranked by risk, with the
 exact condition each missing test must arrange.
 
 ## Quick start
 
 ```bash
 # from a checkout of this repo, no install needed:
-PYTHONPATH=src python3 -m testgap analyze \
+PYTHONPATH=src python3 -m branchproof analyze \
   --diff pr.patch --repo . --tests tests \
-  --generate tests/test_testgap_generated.py
+  --generate tests/test_branchproof_generated.py
 
 # or against git directly:
-PYTHONPATH=src python3 -m testgap analyze --git-base origin/main --repo .
+PYTHONPATH=src python3 -m branchproof analyze --git-base origin/main --repo .
 
 # optional: feed real coverage data (coverage.py JSON) for sharper scoring
 coverage run -m pytest && coverage json -o coverage.json
-PYTHONPATH=src python3 -m testgap analyze --diff pr.patch --coverage coverage.json
+PYTHONPATH=src python3 -m branchproof analyze --diff pr.patch --coverage coverage.json
 
 # CI gate: fail when an untested changed branch scores >= 4
-PYTHONPATH=src python3 -m testgap analyze --git-base origin/main --fail-on-gap
+PYTHONPATH=src python3 -m branchproof analyze --git-base origin/main --fail-on-gap
 
 # PR comment / SARIF for code scanning
-PYTHONPATH=src python3 -m testgap analyze --git-base origin/main --format pr-comment
-PYTHONPATH=src python3 -m testgap analyze --git-base origin/main --format sarif
+PYTHONPATH=src python3 -m branchproof analyze --git-base origin/main --format pr-comment
+PYTHONPATH=src python3 -m branchproof analyze --git-base origin/main --format sarif
 
 # LLM fill-in prompts, exported offline (no model account needed)
-PYTHONPATH=src python3 -m testgap analyze --diff pr.patch --prompts-out prompts.json
+PYTHONPATH=src python3 -m branchproof analyze --diff pr.patch --prompts-out prompts.json
 
 # LLM fill-in loop (open-weight model via Fireworks/Nexus; env key only).
 # A candidate test is accepted only if it passes, does not skip, and is
 # measured executing the target branch body; rejections feed back as
 # prompt feedback for the next attempt.
-FIREWORKS_API_KEY=... PYTHONPATH=src python3 -m testgap analyze \
-  --diff pr.patch --fill --generate tests/test_testgap_filled.py
+FIREWORKS_API_KEY=... PYTHONPATH=src python3 -m branchproof analyze \
+  --diff pr.patch --fill --generate tests/test_branchproof_filled.py
 ```
 
 ## Demo (30 seconds)
@@ -54,7 +54,7 @@ PYTHONPATH=src python3 examples/demo.py
 ```
 
 The demo PR adds tiered discounts; the existing suite only covers a small
-order. TestGap reports 7 gaps (each discount tier, the negative-input guard,
+order. BranchProof reports 7 gaps (each discount tier, the negative-input guard,
 the member bonus, the exception path), generates a skeleton test file, and
 measures a real coverage delta of **+7 newly covered lines** after the
 generated tests are filled in — measured with a built-in `sys.settrace`
@@ -91,7 +91,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for design decisions and limits.
 ## How it differs from diff-coverage tools
 
 Tools like diff-cover report what percentage of changed *lines* a
-coverage report executed. TestGap works at branch level and goes two
+coverage report executed. BranchProof works at branch level and goes two
 steps further: it names the exact condition each missing test must
 arrange (usable with no coverage setup at all, sharpened by coverage
 data when present), generates the test skeleton, and verifies
@@ -117,7 +117,7 @@ video) and DEMO-SCRIPT.md for the presenter script.
 
 ## 中文说明
 
-TestGap 读 PR 的 diff，找出改了却没被任何测试覆盖的分支，按风险排序，
+BranchProof 读 PR 的 diff，找出改了却没被任何测试覆盖的分支，按风险排序，
 为每个缺口生成可运行的测试骨架（明确 skip 并写清要构造的条件，绝不
 假装断言），填好后实测覆盖率增量。零依赖、Python 3.10+、可离线运行。
 快速体验见上方 Demo 命令；设计与边界见 ARCHITECTURE.md。

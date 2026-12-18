@@ -1,4 +1,4 @@
-"""TestGap CLI: analyze a PR diff, report gaps, generate test skeletons."""
+"""BranchProof CLI: analyze a PR diff, report gaps, generate test skeletons."""
 from __future__ import annotations
 
 import argparse
@@ -46,7 +46,7 @@ def collect_gaps(diff_text: str, repo: Path, test_dirs: list[Path],
 
 
 def render_markdown(gaps: list[Gap], warnings: list[str]) -> str:
-    out = ["# TestGap report", ""]
+    out = ["# BranchProof report", ""]
     if warnings:
         out += ["Warnings:"] + [f"- {w}" for w in warnings] + [""]
     if not gaps:
@@ -73,7 +73,7 @@ def render_json(gaps: list[Gap], warnings: list[str]) -> str:
 def render_pr_comment(gaps: list[Gap], warnings: list[str]) -> str:
     """Markdown sized for a PR comment: verdict first, table collapsed."""
     if not gaps:
-        return ("### TestGap\n\nNo test gaps found in the changed Python "
+        return ("### BranchProof\n\nNo test gaps found in the changed Python "
                 "code. Every changed branch has a test reference or "
                 "coverage evidence.\n")
     proven = sum(1 for g in gaps if g.score >= 5)
@@ -81,7 +81,7 @@ def render_pr_comment(gaps: list[Gap], warnings: list[str]) -> str:
     checklist = len(gaps) - proven - likely
     verdict = ("**Action needed:** " if proven or likely else "")
     out = [
-        "### TestGap: tests this PR may have forgotten",
+        "### BranchProof: tests this PR may have forgotten",
         "",
         f"{verdict}{len(gaps)} changed branch(es) with weak or no test "
         f"cover — {proven} proven untested by coverage, {likely} in "
@@ -110,7 +110,7 @@ def render_sarif(gaps: list[Gap], warnings: list[str]) -> str:
         level = "error" if g.score >= 5 else "warning" if g.score >= 4 \
             else "note"
         results.append({
-            "ruleId": "testgap/untested-changed-branch",
+            "ruleId": "branchproof/untested-changed-branch",
             "level": level,
             "message": {"text": (
                 f"Changed {g.branch_kind} branch in {g.function} "
@@ -129,10 +129,10 @@ def render_sarif(gaps: list[Gap], warnings: list[str]) -> str:
         "version": "2.1.0",
         "runs": [{
             "tool": {"driver": {
-                "name": "TestGap",
+                "name": "BranchProof",
                 "version": __version__,
                 "rules": [{
-                    "id": "testgap/untested-changed-branch",
+                    "id": "branchproof/untested-changed-branch",
                     "name": "UntestedChangedBranch",
                     "shortDescription": {
                         "text": "Changed branch with weak or no test cover"},
@@ -164,7 +164,7 @@ def _git_diff(repo: Path, base: str) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="testgap", description=__doc__)
+    parser = argparse.ArgumentParser(prog="branchproof", description=__doc__)
     sub = parser.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("analyze", help="analyze a diff for missing tests")
     src = a.add_mutually_exclusive_group(required=True)
@@ -249,7 +249,7 @@ def main(argv: list[str] | None = None) -> int:
                   file=sys.stderr)
             if result.accepted:
                 accepted.append(result.code)
-        header = ('"""Filled in by TestGap: every test below passed and '
+        header = ('"""Filled in by BranchProof: every test below passed and '
                   'was measured executing its target branch."""\n')
         Path(args.generate).write_text(
             header + "\n\n".join(accepted), encoding="utf-8")

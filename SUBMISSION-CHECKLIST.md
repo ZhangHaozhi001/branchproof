@@ -1,4 +1,4 @@
-# Fireworks Ultra-fast Buildathon — TestGap submission checklist
+# Fireworks Ultra-fast Buildathon — BranchProof submission checklist
 
 Deadline: **2026-12-21 12:59 CST** (04:59 UTC, UPDATED per official rules rechecked 2026-12-18; the old 15:59 CST is void — 3 hours earlier). HackerSquad submission
 opens 2026-12-18. Track: Indie, open-weight model class. Prize pool
@@ -50,7 +50,7 @@ $4,000.00 / $3,000.00 USD (per eligibility notes 2026-12-17).
       Nexus activity contributed. Crop/blur email and any key material.
 - [ ] Upload Nexus proof, THEN click "I'm ready to submit" (solo
       readiness unlocks after proof, rules S6), then submit; project
-      overview <=180 characters naming user/problem/approach (166,
+      overview <=180 characters naming user/problem/approach (170,
       see SUBMISSION-OVERVIEW.md); list every builder, track, coding
       agent actually connected to Nexus + model option ("Open only"),
       disclose material AI assistance and prior work (rules S4/S6);
@@ -61,14 +61,12 @@ $4,000.00 / $3,000.00 USD (per eligibility notes 2026-12-17).
 - [ ] Final read-back of every form field before submit; screenshot the
       confirmation page; record submission ID/time here.
 
-- [ ] NAME COLLISION DECISION (found 2026-12-18): HackerSquad already
-      lists a submitted "TestGap" in this event (solo, Startup track,
-      TypeScript/Vitest + mutation verification, github gomyway/testgap,
-      submitted 2026-12-17). Verify whether gomyway is a teammate
-      double-submit; either way decide before pushing whether to rename
-      this Indie/Python entry to avoid same-event judge confusion.
-      Differentiation if kept: Python branch-level gaps + branch-body
-      coverage proof vs their TS function-level + mutation proof.
+- [x] NAME COLLISION RESOLVED (2026-12-18, user approved rename):
+      HackerSquad already lists a submitted "TestGap" in this event
+      (solo, Startup, TS/Vitest, gomyway/testgap, 2026-12-17). This
+      Indie/Python entry renamed TestGap -> BranchProof repo-wide
+      (package, CLI, docs, form pack, demo, CI example); 42/42 tests
+      and demo re-verified after rename.
 
 ## Honesty guardrails
 
