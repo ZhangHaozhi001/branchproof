@@ -96,7 +96,7 @@ plus subprocess timeout, suitable for model output you would run in CI.
 
 ## Testing
 
-`PYTHONPATH=src python3 -m unittest discover -s tests` — 45 tests covering
+`PYTHONPATH=src python3 -m unittest discover -s tests` — 50 tests covering
 diff edge cases (rename/binary/new/deleted/no-newline), every branch kind,
 scoring tiers, generation validity/dedup, coverage load/match/delta, and
 CLI end-to-end including the CI gate exit code, plus fill-in prompt/

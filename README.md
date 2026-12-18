@@ -1,6 +1,12 @@
-# BranchProof
+# BranchProof for Python PRs
 
 **Find the tests your PR forgot — then prove the coverage moved.**
+
+> Name note (checked 2026-12-19): an unrelated Ruby gem also called
+> `branchproof` (MC/DC analysis for Ruby tests, github.com/lucianghinda/branchproof)
+> exists. This project is the Python PR-diff tool above — different language,
+> different job (changed-branch gaps + verified model-filled tests), no affiliation.
+> Always cite it with its subtitle: *BranchProof for Python PRs*.
 
 BranchProof reads a pull-request diff, finds the changed branches that no test
 exercises, generates a runnable test skeleton for each one, and measures the
@@ -109,7 +115,7 @@ trusting a green run.
 
 Hackathon build: diff parsing, branch analysis, scoring, generation,
 coverage delta, LLM fill-in loop with proof-based acceptance, PR-comment
-and SARIF reports, CI gate, demo, and 45 unit tests are in and green.
+and SARIF reports, CI gate, demo, and 50 unit tests are in and green.
 The only network call anywhere is the opt-in `--fill` model request
 (env-provided key); everything else runs offline. See
 SUBMISSION-CHECKLIST.md for what remains (account approval, live run,

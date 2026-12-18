@@ -216,3 +216,24 @@ class TestRenderers(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestValidateBypasses(unittest.TestCase):
+    def test_indirect_process_and_write_routes_rejected(self):
+        cases = [
+            "import unittest\nfrom os import system\n"
+            "class T(unittest.TestCase):\n"
+            "    def test_x(self): system('echo pwn')\n",
+            "import unittest, importlib\n"
+            "s = importlib.import_module('subprocess')\n"
+            "class T(unittest.TestCase):\n"
+            "    def test_x(self): s.run(['echo'])\n",
+            "import unittest, pathlib\n"
+            "class T(unittest.TestCase):\n"
+            "    def test_x(self): pathlib.Path('/tmp/x').write_text('y')\n",
+            "import unittest\n"
+            "class T(unittest.TestCase):\n"
+            "    def test_x(self): getattr(self, 'assertTrue')(True)\n",
+        ]
+        for code in cases:
+            self.assertTrue(validate_candidate(code), code)

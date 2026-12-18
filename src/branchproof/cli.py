@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import subprocess
 import sys
 from pathlib import Path
@@ -33,7 +34,13 @@ def collect_gaps(diff_text: str, repo: Path, test_dirs: list[Path],
     for fd in parse_unified_diff(diff_text):
         if not fd.path or not fd.path.endswith(".py") or fd.is_deleted:
             continue
-        src_path = repo / fd.path
+        # A crafted diff must not read sources outside the repo
+        # (../ or absolute paths): warn and skip, never follow.
+        repo_root = repo.resolve()
+        src_path = (repo_root / fd.path).resolve()
+        if not src_path.is_relative_to(repo_root):
+            warnings.append(f"changed path escapes repo, skipped: {fd.path}")
+            continue
         if not src_path.is_file():
             warnings.append(f"source not found for changed file: {fd.path}")
             continue
@@ -166,13 +173,24 @@ _RENDERERS = {"md": render_markdown, "markdown": render_markdown, "json": render
 
 
 def _git_diff(repo: Path, base: str) -> str:
+    # A base starting with '-' would be parsed as a git option
+    # (e.g. --output=<file> writes a file); refs never start with '-'.
+    if base.startswith("-"):
+        raise SystemExit(f"invalid --git-base ref: {base!r}")
     proc = subprocess.run(
-        ["git", "-C", str(repo), "diff", base],
+        ["git", "-C", str(repo), "diff", base, "--"],
         capture_output=True, text=True, timeout=60,
     )
     if proc.returncode != 0:
         raise SystemExit(f"git diff failed: {proc.stderr.strip()}")
     return proc.stdout
+
+
+def _write(path: str, text: str) -> None:
+    try:
+        Path(path).write_text(text, encoding="utf-8")
+    except OSError as exc:
+        raise SystemExit(f"cannot write {path}: {exc.strerror or exc}") from exc
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -204,6 +222,11 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--fill-attempts", type=int, default=3,
                    help="max model attempts per gap with --fill")
     args = parser.parse_args(argv)
+    if args.fill_attempts < 1:
+        parser.error("--fill-attempts must be at least 1")
+    for name in ("min_score", "fail_on_score"):
+        if not math.isfinite(getattr(args, name)):
+            parser.error(f"--{name.replace('_', '-')} must be a finite number")
 
     repo = Path(args.repo)
     if args.git_base:
@@ -232,7 +255,7 @@ def main(argv: list[str] | None = None) -> int:
     gaps = [g for g in gaps if g.score >= args.min_score]
     report = _RENDERERS[args.format](gaps, warnings)
     if args.out:
-        Path(args.out).write_text(report, encoding="utf-8")
+        _write(args.out, report)
     else:
         print(report)
 
@@ -249,8 +272,7 @@ def main(argv: list[str] | None = None) -> int:
             "prompt": build_prompt(
                 g, extract_function_source(source_of(g), g.function)),
         } for g in gaps]
-        Path(args.prompts_out).write_text(
-            json.dumps(prompts, indent=2), encoding="utf-8")
+        _write(args.prompts_out, json.dumps(prompts, indent=2))
         print(f"wrote {len(prompts)} fill-in prompt(s) to "
               f"{args.prompts_out}", file=sys.stderr)
 
@@ -276,12 +298,11 @@ def main(argv: list[str] | None = None) -> int:
                 accepted.append(result.code)
         header = ('"""Filled in by BranchProof: every test below passed and '
                   'was measured executing its target branch."""\n')
-        Path(args.generate).write_text(
-            header + "\n\n".join(accepted), encoding="utf-8")
+        _write(args.generate, header + "\n\n".join(accepted))
         print(f"filled {len(accepted)}/{len(gaps)} gap(s) -> "
               f"{args.generate}", file=sys.stderr)
     elif args.generate:
-        Path(args.generate).write_text(generate_tests(gaps), encoding="utf-8")
+        _write(args.generate, generate_tests(gaps))
         print(f"generated {args.generate} ({len(gaps)} gap(s))", file=sys.stderr)
     if args.fail_on_gap and any(g.score >= args.fail_on_score for g in gaps):
         return 1

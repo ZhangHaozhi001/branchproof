@@ -137,3 +137,39 @@ class TestRegressions(unittest.TestCase):
                       "--coverage", str(cov),
                       "--out", str(root / "report.md")])
             self.assertIn("cannot load coverage file", str(cm.exception))
+
+    def test_diff_path_escaping_repo_is_skipped_with_warning(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / "repo"
+            root.mkdir()
+            (Path(td) / "outside.py").write_text(
+                "def f(x):\n    if x:\n        return 1\n")
+            gaps, warnings = collect_gaps(
+                "diff --git a/../outside.py b/../outside.py\n"
+                "--- a/../outside.py\n+++ b/../outside.py\n"
+                "@@ -0,0 +1,3 @@\n+def f(x):\n+    if x:\n+        return 1\n",
+                root, [], None)
+            self.assertEqual(gaps, [])
+            self.assertTrue(any("escapes repo" in w for w in warnings))
+
+    def test_git_base_option_injection_rejected(self):
+        with self.assertRaises(SystemExit) as cm:
+            main(["analyze", "--git-base=--output=/tmp/bp-pwn", "--repo", "."])
+        self.assertIn("invalid --git-base", str(cm.exception))
+
+    def test_unwritable_out_clear_error(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, patch = TestCli()._repo(td)
+            with self.assertRaises(SystemExit) as cm:
+                main(["analyze", "--diff", str(patch), "--repo", str(root),
+                      "--out", str(root / "no-dir" / "r.md")])
+            self.assertIn("cannot write", str(cm.exception))
+
+    def test_fill_attempts_and_nan_score_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, patch = TestCli()._repo(td)
+            for extra in (["--fill-attempts", "0"], ["--min-score", "nan"]):
+                with self.assertRaises(SystemExit) as cm:
+                    main(["analyze", "--diff", str(patch),
+                          "--repo", str(root)] + extra)
+                self.assertEqual(cm.exception.code, 2)

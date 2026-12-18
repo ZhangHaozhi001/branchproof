@@ -32,7 +32,7 @@ $4,000.00 / $3,000.00 USD (per eligibility notes 2026-12-17).
 - [x] GitHub Action example (PR comment + SARIF + gate).
 - [ ] Run `--fill` against the real model on the pricing demo; keep the
       accepted output + terminal log as evidence. (Needs account above.)
-- [x] Public repo created and pushed 2026-12-18: https://github.com/ZhangHaozhi001/branchproof (public); remote master head verified = local; fresh clone from public URL: 45/45 tests OK, demo 7 gaps/+7, fill reject-then-accept.
+- [x] Public repo created and pushed 2026-12-18: https://github.com/ZhangHaozhi001/branchproof (public); remote master head c4eea56 verified at push, local has since moved ahead; fresh clone from public URL at c4eea56: 45/45 tests OK; 2026-12-18 audit fixes (50 tests) are local-only, push + remote-head re-read still required before submit, demo 7 gaps/+7, fill reject-then-accept.
 
 ## Submission materials
 
@@ -64,7 +64,7 @@ $4,000.00 / $3,000.00 USD (per eligibility notes 2026-12-17).
       HackerSquad already lists a submitted "TestGap" in this event
       (solo, Startup, TS/Vitest, gomyway/testgap, 2026-12-17). This
       Indie/Python entry renamed TestGap -> BranchProof repo-wide
-      (package, CLI, docs, form pack, demo, CI example); 45/45 tests
+      (package, CLI, docs, form pack, demo, CI example); 50/50 tests
       and demo re-verified after rename and the 2026-12-18 audit fix.
 
 ## Honesty guardrails

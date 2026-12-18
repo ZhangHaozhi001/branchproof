@@ -297,3 +297,44 @@ fill 校验绕过与候选环境密钥、坏输出路径 / R87修4类+5回归
 - R88: 官方环境口径核对——fill.py只读FIREWORKS_API_KEY环境变量, base默认https://api.fireworks.ai/inference/v1, 默认open-weight llama-v3p3-70b; 无key明确报错不假跑。Nexus真用/Analytics/Savings截图/FILL-AFTER-NEXUS三处仍空, 须电脑浏览器SMS验证后真用, 本线无live browser未冒充。
 - R89: 推仓复核——本地HEAD f813054(R85-R86文档提交), 远端上证c4eea56; 本轮git push 240s超时+ls-remote 120s超时(出口死窗), f813054是否落地未知, 不盲报已推; 产品代码与c4eea56一致, 差异仅RECHECK/FORM-PACK/CHECKLIST文档。守护重试或出口恢复后push+ls-remote回读。
 复检状态: 共89轮 / 本轮换角度查测试demo亲跑、官方API配置诚实性、推仓未知结果 / R87-R89零产品改动, 剩余SMS+Nexus真用截图+真人视频+文档提交推送回读, 硬闸未清不许交
+
+## R91 (2026-12-18 23:25 CST 起, 并行子代理官方环境+远端回读)
+- 官方环境真跑: PYTHONPATH=src python3 -m unittest discover -s tests
+  50/50 OK; demo 7 gaps/+7(13->20)/fill reject-then-accept。
+  (无 PYTHONPATH 直跑报 ModuleNotFound, README 口径即带 PYTHONPATH,
+  非产品缺陷。) 零产品改动。
+- 远端 head 回读: 本机 egress curl GitHub API 120s HTTP 000(出口死窗);
+  换路抓公开仓页面(2026-12-18 15:34 UTC crawl): Public, master
+  current commit f813054e0127fb018be7bcbf1a32820351b043a0——R89 记的
+  f813054 推送未知已解: 已落地, 远端已越过 c4eea56。本地 HEAD
+  1ce4449 领先远端 1 提交 + 工作区 9 文件脏(R87 审计修复未提交),
+  远端 README 仍写 45 tests(旧版)。提交前必须 commit+push+回读+
+  fresh-clone 50/50, 防交旧版闸未清。
+- 占位/密钥扫描: 占位仅 FILL-AFTER-NEXUS(FORM-PACK 3 处+
+  DEMO-SCRIPT 3 处)与 FILL-AFTER-VIDEO 1 处, 均为外部步回填位;
+  generate.py/生成示例 TODO 为产品诚实骨架文案。密钥形状零真命中
+  (test_fill.py:184 假 key 夹具)。git diff --check 干净。
+- 电脑 Chrome 任务书落盘 CHROME-TASKBOOK-20261218.md(SMS→Nexus
+  真用→live --fill→两截图打码→真人视频→先传 proof 后 I'm ready)。
+复检状态: 共91轮 / 本轮换角度查官方口径测试亲跑、远端head换路回读
+(f813054已落地)、占位密钥全扫 / 零产品改动, 剩余 commit+push回读+
+SMS+Nexus真用截图+真人视频等外部步, 硬闸未清不许交
+
+## R92 (2026-12-19 01:59 CST 起, 并行推进本地项)
+- git审查: 本地领先远端1提交(1ce4449)+10文件脏(R87审计修复+文档
+  50 tests同步)+1未跟踪(CHROME任务书,内部文件不入公开仓)。
+  diff逐项核: cli路径穿越/git-base选项注入/写文件明示错误/
+  fill_attempts与非有限score拒; fill禁os/importlib/pathlib等
+  间接绕过+候选环境剥密钥变量; 新增5回归。diff --check干净。
+- 测试真跑: PYTHONPATH=src unittest 50/50 OK; demo 7 gaps/
+  +7(13->20)/fill reject-then-accept不变。
+- 密钥扫描: 零真密钥(test_fill.py:184假key夹具); 占位仅
+  FILL-AFTER-NEXUS/VIDEO外部回填位+generate诚实TODO骨架文案。
+- 同名撞车(42条第34): 查到Ruby gem branchproof(MC/DC,
+  github.com/lucianghinda/branchproof)真实存在。README标题改
+  "BranchProof for Python PRs"+Name note差异化书面,提交材料
+  一律带副标题引用。
+- 本地commit本轮落; push试推+远端head回读结果见下行补记。
+复检状态: 共92轮 / 本轮换角度查git diff逐项、密钥占位全扫、
+同名撞车副标题 / 修README标题差异化1处,产品零改动,剩余
+SMS+Nexus真用截图+真人视频+提交等外部步,硬闸未清不许交

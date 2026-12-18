@@ -35,7 +35,7 @@ new, then accepts a tier test after measured branch coverage.
 
 Zero dependencies, Python 3.10+ standard library only. Reports in
 Markdown, PR-comment, JSON, and SARIF formats, with a CI gate and a
-GitHub Action example. 45 unit tests. Limits, stated plainly: Python
+GitHub Action example. 50 unit tests. Limits, stated plainly: Python
 targets only, name-based test-reference detection, and the verifier is a
 CI-grade checker, not a hostile-code sandbox.
 
@@ -61,7 +61,7 @@ Built new during the buildathon period; no prior codebase and no third-party cod
 接受实测覆盖到折扣档的测试。
 
 零依赖、Python 3.10+ 标准库。输出 Markdown/PR 评论/JSON/SARIF，带 CI
-门禁与 GitHub Action 示例，45 个单元测试。边界明说：只支持 Python、
+门禁与 GitHub Action 示例，50 个单元测试。边界明说：只支持 Python、
 测试引用为名字匹配、验收器是 CI 级检查而非恶意代码沙箱。
 
 构建期内新建，无既有代码库、无第三方代码（只用 Python 标准库）。赛道 Indie，模型类开源，单人。

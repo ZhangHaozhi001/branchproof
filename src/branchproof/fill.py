@@ -38,8 +38,13 @@ Client = Callable[[str], str]
 _FORBIDDEN_IMPORTS = {
     "socket", "urllib", "requests", "http", "subprocess", "ctypes",
     "multiprocessing", "pty", "telnetlib", "ftplib", "smtplib",
+    # Indirect routes to the same machinery / file writes:
+    # from os import system, importlib.import_module('subprocess'),
+    # pathlib.Path(...).write_text(...) all bypassed the first list.
+    "os", "importlib", "pathlib", "shutil", "io", "builtins",
 }
-_FORBIDDEN_CALLS = {"eval", "exec", "compile", "__import__", "open"}
+_FORBIDDEN_CALLS = {"eval", "exec", "compile", "__import__", "open",
+                    "getattr", "system", "popen"}
 
 
 @dataclass
@@ -197,7 +202,8 @@ def validate_candidate(code: str) -> list[str]:
         elif isinstance(node, (ast.Import, ast.ImportFrom)):
             names = ([a.name for a in node.names]
                      if isinstance(node, ast.Import)
-                     else [node.module or ""])
+                     else [node.module or ""]
+                     + [a.name for a in node.names])
             for name in names:
                 if name.split(".")[0] in _FORBIDDEN_IMPORTS:
                     reasons.append(f"forbidden import: {name}")
@@ -206,7 +212,8 @@ def validate_candidate(code: str) -> list[str]:
             if isinstance(func, ast.Name) and func.id in _FORBIDDEN_CALLS:
                 reasons.append(f"forbidden call: {func.id}")
             if isinstance(func, ast.Attribute) and func.attr in (
-                    "system", "popen", "skip", "skipIf", "skipUnless"):
+                    "system", "popen", "skip", "skipIf", "skipUnless",
+                    "write_text", "write_bytes", "import_module"):
                 reasons.append(f"forbidden call: .{func.attr}")
         elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             for dec in node.decorator_list:
@@ -262,7 +269,11 @@ def verify_candidate(code: str, target_path: str | Path,
         test_file.write_text(code, encoding="utf-8")
         runner = _RUNNER.format(src=src_dir, target=str(target_path),
                                  test_file=str(test_file))
-        env = dict(os.environ)
+        # Candidate code is model output: never hand it the API key
+        # (or any secret-shaped env var) it could read and embed.
+        env = {k: v for k, v in os.environ.items()
+               if not any(t in k.upper() for t in
+                          ("KEY", "TOKEN", "SECRET", "PASSWORD"))}
         paths = [p for p in (extra_sys_path or []) if p]
         if paths:
             env["PYTHONPATH"] = os.pathsep.join(
