@@ -338,3 +338,8 @@ SMS+Nexus真用截图+真人视频等外部步, 硬闸未清不许交
 复检状态: 共92轮 / 本轮换角度查git diff逐项、密钥占位全扫、
 同名撞车副标题 / 修README标题差异化1处,产品零改动,剩余
 SMS+Nexus真用截图+真人视频+提交等外部步,硬闸未清不许交
+- R92补推仓: 本地commit 89131c4后git push 260s超时、ls-remote
+  120s超时、GitHub API curl空返回(出口死窗),89131c4是否落地
+  未知,不盲报已推、不盲目重推;出口恢复后先ls-remote回读,
+  若远端仍f813054再push,若已89131c4只回读确认。fresh-copy
+  git archive干净拷贝50/50 OK。
