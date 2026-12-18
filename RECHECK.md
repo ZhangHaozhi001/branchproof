@@ -226,3 +226,15 @@ overview字数口径、fresh-clone测试与demo / 改名完成离线无可改，
   旧名TestGap残留仅撞名记录三行(有意保留);个人信息grep零命中;
   LICENSE MIT、pyproject 0.2.0零依赖;git diff --check干净。
   测试数口径核实:9+5+18+10=42(修前),grep多出为字符串夹具,无死测试。
+- R83 fresh-clone(零改动): 本地clone审计提交,45/45 tests OK,
+  demo fill reject-then-accept完整;工作区干净,HEAD为审计提交,
+  未推仓(出口卡,cron重试在位,本轮未重试推送)。
+- R84 whole-angle final(零改动): 轮数实数R1-R84;硬闸判定——
+  >=30轮过,R82-R84连续三轮零产品改动,离线缺口清零;剩余全为
+  外部步:推仓(出口)、Fireworks短信码+注册批准、Nexus真用+
+  live --fill证据+两张截图、真人视频、HackerSquad表单提交。
+  截2026-12-21 12:59 CST。未提交、未花钱。
+
+复检状态: 共84轮 / 本轮换角度查坏输入诚实性、宣称对账、fresh-clone
+/ R81修3处+3回归(42->45),R82-R84连续三轮零改动,剩余为出口推仓+
+短信码+Nexus真用+真人视频等外部步
