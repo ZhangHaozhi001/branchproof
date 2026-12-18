@@ -109,7 +109,7 @@ trusting a green run.
 
 Hackathon build: diff parsing, branch analysis, scoring, generation,
 coverage delta, LLM fill-in loop with proof-based acceptance, PR-comment
-and SARIF reports, CI gate, demo, and 42 unit tests are in and green.
+and SARIF reports, CI gate, demo, and 45 unit tests are in and green.
 The only network call anywhere is the opt-in `--fill` model request
 (env-provided key); everything else runs offline. See
 SUBMISSION-CHECKLIST.md for what remains (account approval, live run,

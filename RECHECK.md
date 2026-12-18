@@ -211,3 +211,18 @@ overview字数口径、fresh-clone测试与demo / 改名完成离线无可改，
 - R78: 42/42 unittest re-run green (3.1s); secret scan clean (only test fixture placeholder); remote origin set to github.com/ZhangHaozhi001/branchproof.
 - R79: repo-create POST + GET + ls-remote + push all hit egress dead window (270s empty / 000 / timeouts); create outcome UNKNOWN, not claimed pushed. Form pack/checklist/demo script re-read: fields complete except FILL-AFTER-PUSH/VIDEO/NEXUS.
 - R80: retry cron fireworks-branchproof-push-retry every 30m (check-exists -> create if absent -> push -> remote head check -> fresh clone demo) self-deletes on success. Remaining blockers: Fireworks SMS + Nexus real use + 2 screenshots + human-voice video (browser/human line, computer browser only).
+
+## R81-R84 (2026-12-18 17:07 CST 起, 完美审计组A)
+- R81 审计探针(新角度:坏输入诚实性): 前80轮未覆盖三处实锤——
+  (1) 语法错误源码被静默吞掉,报"No test gaps"rc0,CI闸假通过;
+  (2) 覆盖率JSON损坏裸traceback; (3) diff文件缺失裸traceback。
+  已修: find_gaps不可解析时写warnings("gaps unknown, not absent"),
+  collect_gaps透传,markdown/PR-comment在有warnings时不假称全覆盖,
+  diff/coverage读失败明示SystemExit。新增3例回归,42->45 tests,
+  README/ARCHITECTURE/OVERVIEW(EN+中文)/FORM-PACK/CHECKLIST测试数
+  同步45。删除文件diff、缺失repo警告两探针原本即正确。
+- R82 宣称对账(零改动): 45/45 unittest OK;demo 7 gaps/+7
+  (13->20)/fill reject-then-accept不变;overview实数170/180;
+  旧名TestGap残留仅撞名记录三行(有意保留);个人信息grep零命中;
+  LICENSE MIT、pyproject 0.2.0零依赖;git diff --check干净。
+  测试数口径核实:9+5+18+10=42(修前),grep多出为字符串夹具,无死测试。

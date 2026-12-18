@@ -65,8 +65,8 @@ $4,000.00 / $3,000.00 USD (per eligibility notes 2026-12-17).
       HackerSquad already lists a submitted "TestGap" in this event
       (solo, Startup, TS/Vitest, gomyway/testgap, 2026-12-17). This
       Indie/Python entry renamed TestGap -> BranchProof repo-wide
-      (package, CLI, docs, form pack, demo, CI example); 42/42 tests
-      and demo re-verified after rename.
+      (package, CLI, docs, form pack, demo, CI example); 45/45 tests
+      and demo re-verified after rename and the 2026-12-18 audit fix.
 
 ## Honesty guardrails
 

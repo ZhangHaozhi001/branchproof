@@ -37,10 +37,14 @@ def collect_gaps(diff_text: str, repo: Path, test_dirs: list[Path],
         if not src_path.is_file():
             warnings.append(f"source not found for changed file: {fd.path}")
             continue
-        source = src_path.read_text(encoding="utf-8", errors="replace")
+        try:
+            source = src_path.read_text(encoding="utf-8", errors="replace")
+        except OSError as exc:
+            warnings.append(f"could not read changed file {fd.path}: {exc}")
+            continue
         entry = match_coverage(cov, fd.path) if cov else None
         missing = entry["missing"] if entry else None
-        gaps += find_gaps(fd, source, test_text, missing)
+        gaps += find_gaps(fd, source, test_text, missing, warnings)
     gaps.sort(key=lambda g: (-g.score, g.path, g.branch_lineno))
     return gaps, warnings
 
@@ -50,7 +54,10 @@ def render_markdown(gaps: list[Gap], warnings: list[str]) -> str:
     if warnings:
         out += ["Warnings:"] + [f"- {w}" for w in warnings] + [""]
     if not gaps:
-        out += ["No test gaps found in the changed Python code.", ""]
+        out += [("No test gaps could be confirmed, but analysis was "
+                 "incomplete (see warnings above)."
+                 if warnings else
+                 "No test gaps found in the changed Python code."), ""]
         return "\n".join(out)
     out += [f"{len(gaps)} gap(s), highest risk first:", "",
             "| score | location | branch | condition | why |",
@@ -73,6 +80,11 @@ def render_json(gaps: list[Gap], warnings: list[str]) -> str:
 def render_pr_comment(gaps: list[Gap], warnings: list[str]) -> str:
     """Markdown sized for a PR comment: verdict first, table collapsed."""
     if not gaps:
+        if warnings:
+            return ("### BranchProof\n\nNo test gaps could be confirmed, "
+                    "but analysis was incomplete — do not read this as "
+                    "full cover:\n\n"
+                    + "\n".join(f"- {w}" for w in warnings) + "\n")
         return ("### BranchProof\n\nNo test gaps found in the changed Python "
                 "code. Every changed branch has a test reference or "
                 "coverage evidence.\n")
@@ -194,16 +206,29 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     repo = Path(args.repo)
-    diff_text = (_git_diff(repo, args.git_base) if args.git_base
-                 else Path(args.diff).read_text(encoding="utf-8", errors="replace"))
+    if args.git_base:
+        diff_text = _git_diff(repo, args.git_base)
+    else:
+        try:
+            diff_text = Path(args.diff).read_text(
+                encoding="utf-8", errors="replace")
+        except OSError as exc:
+            raise SystemExit(f"cannot read diff file {args.diff}: "
+                             f"{exc.strerror or exc}") from exc
     if args.tests:
         test_dirs = [Path(t) for t in args.tests]
     else:  # default only when it exists; absence is not a warning
         test_dirs = [repo / "tests"] if (repo / "tests").is_dir() else []
-    gaps, warnings = collect_gaps(
-        diff_text, repo, test_dirs,
-        Path(args.coverage) if args.coverage else None,
-    )
+    try:
+        gaps, warnings = collect_gaps(
+            diff_text, repo, test_dirs,
+            Path(args.coverage) if args.coverage else None,
+        )
+    except (OSError, ValueError) as exc:
+        # Malformed/missing coverage JSON: clear error, no traceback, and
+        # never silently continue without the coverage signal.
+        raise SystemExit(f"cannot load coverage file {args.coverage}: "
+                         f"{exc}") from exc
     gaps = [g for g in gaps if g.score >= args.min_score]
     report = _RENDERERS[args.format](gaps, warnings)
     if args.out:

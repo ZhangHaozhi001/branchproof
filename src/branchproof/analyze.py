@@ -178,6 +178,7 @@ def find_gaps(
     source: str,
     test_text: str = "",
     missing_lines: set[int] | None = None,
+    warnings: list[str] | None = None,
 ) -> list[Gap]:
     """Gaps = changed branches (or changed functions) with weak/no test cover.
 
@@ -193,7 +194,13 @@ def find_gaps(
         return []
     try:
         functions = analyze_source(source)
-    except SyntaxError:
+    except SyntaxError as exc:
+        # Unparsable changed file: gaps are unknown, never silently absent
+        # (a clean "no gaps" here would wave the CI gate through).
+        if warnings is not None:
+            warnings.append(
+                f"could not parse {path}: {exc.msg} (line {exc.lineno}); "
+                "gaps in this file are unknown, not absent")
         return []
     added = file_diff.added_linenos
     gaps: list[Gap] = []

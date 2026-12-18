@@ -108,3 +108,32 @@ class TestRegressions(unittest.TestCase):
     def test_hyphenated_module_compiles(self):
         g = Gap("my-pkg/mod.py", "f", "if", 2, "x", "r", 4.0, False, [2])
         compile(generate_tests([g]), "gen.py", "exec")
+
+    def test_unparsable_source_warns_not_silent_clean(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "bad.py").write_text(
+                "def f(x):\n    if x:\n        return 1\n    return (\n")
+            gaps, warnings = collect_gaps(
+                "diff --git a/bad.py b/bad.py\n--- a/bad.py\n+++ b/bad.py\n"
+                "@@ -1,2 +1,3 @@\n def f(x):\n+    if x:\n     return 1\n",
+                root, [], None)
+            self.assertEqual(gaps, [])
+            self.assertTrue(any("could not parse bad.py" in w
+                                for w in warnings))
+
+    def test_missing_diff_file_clear_error(self):
+        with self.assertRaises(SystemExit) as cm:
+            main(["analyze", "--diff", "/nonexistent-xyz/pr.patch"])
+        self.assertIn("cannot read diff file", str(cm.exception))
+
+    def test_malformed_coverage_clear_error(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, patch = TestCli()._repo(td)
+            cov = root / "cov.json"
+            cov.write_text("{not json")
+            with self.assertRaises(SystemExit) as cm:
+                main(["analyze", "--diff", str(patch), "--repo", str(root),
+                      "--coverage", str(cov),
+                      "--out", str(root / "report.md")])
+            self.assertIn("cannot load coverage file", str(cm.exception))
