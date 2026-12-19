@@ -365,3 +365,12 @@ SMS+Nexus真用截图+真人视频+提交等外部步,硬闸未清不许交
 复检状态: 共94轮 / 本轮换角度查远端head源头对账、过期文档宣称、
 密钥占位 / 修文档2处,剩余SMS+Nexus真用截图+真人视频+表单等
 外部步,硬闸未清不许交
+- R95 (2026-12-19 20:1x CST, 推仓回读): commit 571ac95 push成功
+  (f813054..571ac95), ls-remote远端master=571ac959470166252621e00843355fdd86d60647
+  =本地HEAD逐字一致, C34本轮清。公开仓fresh-clone head同571ac95,
+  50/50 tests OK, README已50 tests新版。工作区仅CHROME任务书
+  未跟踪(内部,不入仓)。剩余外部缺口不变: SMS+注册批准、
+  Nexus真用+live --fill+两截图、真人视频、HackerSquad提交;
+  GATE矩阵/ISSUES/STOP四件套未建。未提交、未花钱。
+复检状态: 共95轮 / 本轮换角度查push回读与fresh-clone / 零产品
+改动,剩余全外部步,硬闸未清不许交
