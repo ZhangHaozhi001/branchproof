@@ -374,3 +374,20 @@ SMS+Nexus真用截图+真人视频+提交等外部步,硬闸未清不许交
   GATE矩阵/ISSUES/STOP四件套未建。未提交、未花钱。
 复检状态: 共95轮 / 本轮换角度查push回读与fresh-clone / 零产品
 改动,剩余全外部步,硬闸未清不许交
+
+## R96 (2026-12-20 06:39 CST, 本地缺口清仓轮)
+- 假设它有错：GATE四件套缺失、视频脚本数字过期、表单/Nexus/真人步无成文清单。
+- 查了什么源头：本地全材料亲读；50/50 unittest+demo亲跑(7 gaps/+7/reject-then-accept)；密钥形状grep零命中；ls-remote 50s超时(rc124)远端未独立回读，本地HEAD=5dcac16。
+- 发现：DEMO-SCRIPT英中两版仍写42 tests(实50)；FILL-AFTER-NEXUS/VIDEO占位仍在；真表单未预开。
+- 改了什么：DEMO-SCRIPT 42->50；init-project建GATE-MATRIX(L级)/ISSUES/STOP-DECISION(未停检)+evidence/，矩阵按实况填过/不过；../PREP-PACK-20261220.md落表单字段表+Nexus真用方案+视频备料+须本人清单。GATE/evidence/CHROME任务书为内部文件不入公开仓，未commit未push。
+- 零改动：否
+- gate-check --stage submit 实跑 BLOCK(预期)：SMS/批准、Nexus真用+两截图、真人视频、真表单预开、远端回读未清；另旧RECHECK非v2机械格式，脚本计轮0，提交前须按模板补结构化轮次或书面豁免，不得倒填。
+复检状态: 共96轮 / 本轮换角度查GATE四件套、表单字段、视频数字、Nexus方案、真人步 / 改DEMO数字+GATE建制+备料包，剩余全外部步，硬闸未清不许交
+
+## R97 (2026-12-20 06:45 CST, 官方rules原文+远端回读轮)
+- 假设它有错：截止又变、表单包漏必填、远端与本地不一致、公开仓仍写42 tests。
+- 查了什么源头：官方rules原文亲读(crawl 2026-12-19 22:42 UTC)抄录evidence/ev-rules-20261220.md；git ls-remote(proxy)实测；unittest 50/50+demo 7 gaps/+7/reject-then-accept亲跑；密钥形状grep零命中；stale数字grep。
+- 发现：截止12-21 12:59 CST确认无变化；表单包漏两必填——Nexus Account ID(截图须保持可见,旧包误写打码账号名)与Social profiles(LinkedIn/X/Discord或注明没有)；远端HEAD=master=5dcac16与本地一致(I5关)；公开仓DEMO-SCRIPT 42->50修复此前未提交。
+- 改了什么：PREP-PACK增补S6漏项并纠正打码口径；ISSUES关I5、开I6/I7；GATE A3/C34转过；内部文件入.git/info/exclude防误入公开仓；DEMO-SCRIPT+RECHECK提交推送(见下行回读)。
+- 零改动：否
+复检状态: 共97轮 / 本轮换角度查官方rules原文、远端head、表单漏项 / 改打码口径+补Account ID/social两必填，剩余SMS/Nexus/视频/真表单，硬闸未清不许交

@@ -46,7 +46,7 @@ the five-hundred tier and is accepted. Measured, not asserted —
 the coverage delta on this PR is plus seven newly covered lines."
 
 [1:25, tests green + SARIF/PR comment mention]
-"Forty-two unit tests, zero dependencies, Python standard library only.
+"Fifty unit tests, zero dependencies, Python standard library only.
 Output as Markdown, a PR comment, JSON, or SARIF for code scanning,
 with a CI gate that fails on high-score gaps."
 
@@ -83,7 +83,7 @@ models via Nexus. Thanks for watching."
 通过了，但没覆盖任何新行，被拒绝并把原因反馈回去。第二次覆盖了
 五百档，被接受。覆盖率增量是实测的：这个 PR 新增覆盖七行。"
 
-[1:25] "四十二个单元测试、零依赖、只用 Python 标准库。输出支持
+[1:25] "五十个单元测试、零依赖、只用 Python 标准库。输出支持
 Markdown、PR 评论、JSON 和 SARIF，还能做 CI 门禁。"
 
 [1:32, Nexus 段 — 真用后填，提交指南必填] "我最喜欢 Fireworks Nexus
