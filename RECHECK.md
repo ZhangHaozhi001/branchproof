@@ -343,3 +343,25 @@ SMS+Nexus真用截图+真人视频+提交等外部步,硬闸未清不许交
   未知,不盲报已推、不盲目重推;出口恢复后先ls-remote回读,
   若远端仍f813054再push,若已89131c4只回读确认。fresh-copy
   git archive干净拷贝50/50 OK。
+
+- R93 (2026-12-19 09:3x CST, unawarded-check-1219 part4 保活回读): GitHub API
+  源头回读 branchproof 远端 head=f813054e0127fb018be7bcbf1a32820351b043a0
+  (R85-R86), 本地 HEAD=27e681c 领先, 89131c4 未落地——R92「push 未知」已解,
+  不是已推。提交前须 commit 本记录+push+ls-remote/API 回读一致 (C34 未清);
+  CHROME-TASKBOOK 内部文件不入公开仓。SMS/Nexus 真用/真人视频仍外部步。
+
+- R94 (2026-12-19 20:0x CST, 远端一致性复核+离线修复): ls-remote
+  源头回读远端 master=f813054, 本地 HEAD=27e681c 领先3提交
+  (1ce4449/89131c4/27e681c, R87审计修复50 tests未落地, 远端
+  README仍45 tests旧版), 工作区RECHECK R93未提交, CHROME任务书
+  未跟踪内部文件不入仓。50/50 unittest亲跑OK, 密钥扫描干净,
+  占位仅FILL-AFTER-NEXUS/VIDEO外部回填。离线修: CHECKLIST/
+  FORM-PACK过期local-only/c4eea56表述改如实; 本记录随commit
+  push后ls-remote回读+fresh-clone验证(结果见R95补记)。
+  缺口(外部,未清): Fireworks SMS验证+注册批准、Nexus真用+
+  live --fill证据+Analytics/Savings两截图、真人声视频、
+  HackerSquad表单提交; GATE四件套矩阵/ISSUES/STOP未建。
+  截2026-12-21 12:59 CST。未提交、未花钱。
+复检状态: 共94轮 / 本轮换角度查远端head源头对账、过期文档宣称、
+密钥占位 / 修文档2处,剩余SMS+Nexus真用截图+真人视频+表单等
+外部步,硬闸未清不许交

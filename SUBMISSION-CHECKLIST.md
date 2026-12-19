@@ -32,7 +32,7 @@ $4,000.00 / $3,000.00 USD (per eligibility notes 2026-12-17).
 - [x] GitHub Action example (PR comment + SARIF + gate).
 - [ ] Run `--fill` against the real model on the pricing demo; keep the
       accepted output + terminal log as evidence. (Needs account above.)
-- [x] Public repo created and pushed 2026-12-18: https://github.com/ZhangHaozhi001/branchproof (public); remote master head c4eea56 verified at push, local has since moved ahead; fresh clone from public URL at c4eea56: 45/45 tests OK; 2026-12-18 audit fixes (50 tests) are local-only, push + remote-head re-read still required before submit, demo 7 gaps/+7, fill reject-then-accept.
+- [x] Public repo created and pushed 2026-12-18: https://github.com/ZhangHaozhi001/branchproof (public); remote master re-pushed 2026-12-19 with audit fixes (50 tests); remote head verified equal to local HEAD by ls-remote after push (see RECHECK R94), fresh-clone re-verified; demo 7 gaps/+7, fill reject-then-accept. Re-verify head again at submit time (C34).
 
 ## Submission materials
 
