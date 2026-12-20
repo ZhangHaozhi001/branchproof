@@ -39,14 +39,18 @@ $4,000.00 / $3,000.00 USD (per eligibility notes 2026-12-17).
 - [x] Project overview text (SUBMISSION-OVERVIEW.md) (EN + 中文对照 for owner review): problem,
       pipeline, verifier accept rule, measured demo numbers, limits.
 - [x] Public GitHub repo URL (rules S6): https://github.com/ZhangHaozhi001/branchproof (pushed 2026-12-18; re-test link logged-out at submit time).
-- [ ] Demo video: real human voice (EN or 中文 take per DEMO-SCRIPT.md),
-      no AI narration; must run the project on a real input AND show a
+- [ ] Demo video: real human voice, 30-60 seconds (Chinese v2
+      ~55-second take per DEMO-SCRIPT.md), no AI narration; must run
+      the project on a real input AND show a
       specific way Nexus was used (rules S6) — scripted stand-in fill
       must be disclosed as such on camera, never as a live model run.
 - [ ] TWO Nexus usage screenshots, redacted (rules S6): Analytics > Usage
       (usage chart, total tokens, model names) AND Savings (estimated
-      savings + spend), build dates visible; plus a short note on how
-      Nexus activity contributed. Crop/blur email and any key material.
+      savings + spend), build dates and Nexus Account ID visible; plus
+      a short note on how Nexus activity contributed. Crop/blur only
+      email, API key material and billing details — never the Account
+      ID, dates, model names or totals. Form also needs the Nexus
+      Account ID field and LinkedIn/X/Discord social profiles.
 - [ ] Upload Nexus proof, THEN click "I'm ready to submit" (solo
       readiness unlocks after proof, rules S6), then submit; project
       overview <=180 characters naming user/problem/approach (170,

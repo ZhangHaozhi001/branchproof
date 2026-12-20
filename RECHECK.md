@@ -391,3 +391,89 @@ SMS+Nexus真用截图+真人视频+提交等外部步,硬闸未清不许交
 - 改了什么：PREP-PACK增补S6漏项并纠正打码口径；ISSUES关I5、开I6/I7；GATE A3/C34转过；内部文件入.git/info/exclude防误入公开仓；DEMO-SCRIPT+RECHECK提交推送(见下行回读)。
 - 零改动：否
 复检状态: 共97轮 / 本轮换角度查官方rules原文、远端head、表单漏项 / 改打码口径+补Account ID/social两必填，剩余SMS/Nexus/视频/真表单，硬闸未清不许交
+
+## R98 (2026-12-20 08:33 CST, Nexus 真用推进本地核查轮)
+- 假设它有错：真用包步骤不可执行、55 秒稿超时/与画面不一致、表单文案
+  冒充已真用、截图口径冲突。
+- 查了什么源头：NEXUS-REAL-USE-PACK/PREP-PACK/FORM-PACK/OVERVIEW/ISSUES
+  亲读；50/50 unittest+demo 亲跑（7 gaps/+7/reject-then-accept）；
+  analyze --help 与 --prompts-out 同参离线跑通；node/codex/nexus which
+  实测；描述 170/180 字符实测；演示稿三版字符计时；git HEAD=1125f01
+  工作区干净（远端同步本轮未独立回读）。
+- 发现：真用包缺 live --fill 完整命令、key 来源未明（Nexus 与 Platform
+  账号分开，harness 真用未必给 key）、nexus login 本机无浏览器路径未验、
+  真任务太小截图近 0 风险；55 秒稿 v1 展开后易超 60 秒、台词与 demo
+  输出顺序不一致、漏替身披露；FORM-PACK 打码口径过期且缺 Account ID/
+  social 字段；仓内 DEMO-SCRIPT 仍 90-120 秒与表单 30-60 秒冲突。
+- 改了什么：../FORM-COPY-FINAL-20261220.md 落盘（粘贴值定稿+英文描述
+  中文对照+Long description A/B 两版+disclosure/contribution 模板+
+  截图清单+浏览器待派精确步骤）；演示稿 v2 修订（211 字、画面逐句
+  对齐、替身披露条件句）。未改仓内 tracked 文件、未 commit 未 push、
+  未提交未花钱未真用 Nexus。
+- 零改动：否（仓外两文件）
+复检状态: 共98轮 / 本轮换角度查真用可执行性、演示稿计时与画面顺序、
+表单文案诚实口径 / 改文案定稿包+演示稿v2，剩余 SMS/批准、Nexus 真用
+两截图、LinkedIn 确认、真人声视频、真表单字段回读、远端 head 回读，
+硬闸未清不许交
+
+## R99 (2026-12-20 08:56 CST, 并行推进本地核查轮)
+- 假设它有错：远端落后本地交旧版、50 测试已坏、表单 8 必填有漏项/
+  超字数、Nexus 真用包关键口径缺失、GATE 矩阵 C34 过期。
+- 查了什么源头：FORM-COPY-FINAL/NEXUS-REAL-USE-PACK/DEMO-SCRIPT-55S v2/
+  GATE-MATRIX/ISSUES/STOP 亲读；git ls-remote 源头回读；unittest+demo
+  亲跑；描述字符实测；密钥形状 grep；gate-check --stage submit 实跑。
+- 发现：远端 master=本地 HEAD=1125f01 逐字一致（解 FORM-COPY 里
+  1125f01 是否已推的未知）；50/50 OK、demo 7 gaps/+7(13->20)/
+  reject-then-accept；描述 170/180；8 必填中名/描述/GitHub/X/Discord
+  定稿齐，视频/Nexus 截图/LinkedIn 未齐（外部）；真用包三关键点齐
+  （Auto 先锁 open-only --providers fireworks、截图 Account ID 可见
+  只打码 key/email/billing、功能名禁预填三选一真用后填）；仓内
+  DEMO-SCRIPT 仍 90-120 秒与表单 30-60 秒冲突（以 55 秒 v2 为准，
+  未改仓）；RECHECK R98 未提交（文档脏，产品代码与远端一致）。
+- 改了什么：evidence/ev-remote-tests-20261220-r99.md 落盘；GATE
+  C34 更新为 1125f01 新证据、A6 更新为 8 必填逐项核后仍不过
+  （附件/托管/social 格式待真表单回读）。未改产品代码、未 commit
+  未 push、未提交未花钱未真用 Nexus。
+- 零改动：否（证据+GATE 文档）
+- gate-check --stage submit：exit 1，BLOCK 35 项——外部步（A4/A5/A6/
+  B14/C31/C33/C35/C36/C44 等）+ 矩阵待查行 + RECHECK 旧格式机械
+  计轮 0/STOP 未停检。禁交。
+
+## R100 (2026-12-20 08:57 CST, 换角度复核轮)
+- 假设它有错：R99 的 GATE 改动引入新假过、证据文件与实测不符。
+- 查了什么源头：gate-check 重跑、git status、证据文件回读。
+- 发现：gate 仍 exit 1 BLOCK 35 项（C34 未来时点误报已修：矩阵时点
+  按脚本 UTC 口径记 00:56、处置注明 CST 08:56）；工作区仅 RECHECK
+  文档脏，GATE/evidence 为内部排除文件不入公开仓；无新问题。
+- 改了什么：无。
+- 零改动：是
+复检状态: 共100轮 / 本轮换角度查远端head源头回读、表单8必填逐项、
+Nexus真用包三关键点、GATE矩阵过期行与gate-check实跑 / R99改证据+
+GATE两行、R100零改动，剩余SMS/批准、Nexus真用截图、LinkedIn确认、
+真人声视频、真表单格式回读等外部步，硬闸未清不许交
+
+## R101-R103 (2026-12-20 09:31 CST, DEMO-SCRIPT old-caliber sync)
+- R101 sync: repo DEMO-SCRIPT still said 90-120s/~110s takes and
+  generic redaction, conflicting with the form's 30-60s limit and the
+  v2 ~55s take. Rewrote DEMO-SCRIPT to the v2 Chinese take verbatim
+  (211 chars with placeholders, screen order aligned to demo output,
+  scripted-stand-in variant kept), Nexus placeholders left unfilled
+  pending real use. Same redaction fix in FORM-PACK/CHECKLIST:
+  Nexus Account ID must stay visible, redact only API key/email/
+  billing; FORM-PACK also gained the missing Account ID + social
+  profile fields (LinkedIn left owner-confirm, not fabricated).
+  Remote master read back before editing: 1125f01 = local HEAD.
+- R102 stale/secret grep (zero further change): no 90-120/110s/
+  account-name-blur/42-tests residue in tracked docs outside this
+  history; git diff --check clean; secret-shape grep no hits in the
+  three edited files.
+- R103 tests/demo亲跑 (zero change): 50/50 unittest OK; demo 7 gaps,
+  coverage delta +7 (13 -> 20), fill loop reject-then-accept.
+  Commit + push + ls-remote readback + fresh-clone check follow in
+  R104. Remaining external: SMS/approval, Nexus real use + two
+  screenshots, LinkedIn confirm, human-voice 30-60s video, form
+  submit. Deadline 2026-12-21 12:59 CST, prize pool $100,000.00 USD.
+  Not submitted, no payment, no signing.
+复检状态: 共103轮 / 本轮换角度查演示时长口径、打码口径、表单漏字段、
+旧口径残留与密钥形状 / 改DEMO-SCRIPT+FORM-PACK+CHECKLIST三文件，
+剩余全外部步，硬闸未清不许交
