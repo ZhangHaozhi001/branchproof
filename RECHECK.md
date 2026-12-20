@@ -477,3 +477,14 @@ GATE两行、R100零改动，剩余SMS/批准、Nexus真用截图、LinkedIn确�
 复检状态: 共103轮 / 本轮换角度查演示时长口径、打码口径、表单漏字段、
 旧口径残留与密钥形状 / 改DEMO-SCRIPT+FORM-PACK+CHECKLIST三文件，
 剩余全外部步，硬闸未清不许交
+- R104 push readback (2026-12-20): commit c216c6a pushed
+  1125f01..c216c6a; ls-remote remote master =
+  c216c6a3e4a975f69ecb2682e8040342bb931eb0 = local HEAD verbatim;
+  fresh clone from public URL same head, DEMO-SCRIPT shows 30-60s /
+  ~55s v2 / Account ID visible, no 90-120 residue, 50/50 tests OK
+  in the clone. This R104 note itself is committed and pushed next,
+  with final ls-remote readback reported to the parent session.
+  Zero product-code change this round.
+复检状态: 共104轮 / 本轮换角度查push回读、公开仓fresh-clone口径与
+测试 / 零产品改动，剩余SMS/批准、Nexus真用两截图、LinkedIn确认、
+真人声视频、表单提交等外部步，硬闸未清不许交
